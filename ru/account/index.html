@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>…</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/vl-config.js"></script>
+<style>
+:root{--ink:#0B2A1E;--g900:#0B3B2A;--g700:#14583F;--g600:#1E7B4F;--g200:#BFD9C9;--g100:#E6F3EA;--g50:#F5FAF6;--o500:#FF6A1F;--o700:#B83A0A;--muted:#4A6358;--line:#DCE8E0;--red:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--g50);line-height:1.5;font-size:16px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+header.top .sp{flex:1}header.top small{color:var(--muted)}
+a{color:var(--g600)}
+main{padding:28px 0 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:0 0 4px}
+p.hint{color:var(--muted);margin:4px 0 0;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g600);outline-offset:1px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;background:var(--o500);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--o700)}.btn[disabled]{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--g100)}
+.btn.sm{padding:7px 14px;font-size:14px}
+.tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--g900);color:#fff;border-color:var(--g900)}
+.msg{margin-top:14px;padding:11px 14px;border-radius:12px;font-size:15px}
+.msg.ok{background:var(--g100);color:var(--g900)}.msg.err{background:#fbeceb;color:var(--red)}
+.login{max-width:440px;margin:36px auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--g100);color:var(--g700)}
+.badge.new{background:#fff1e8;color:var(--o700)}.badge.cancelled{background:#eee;color:#666}.badge.paid{background:#dff3e6;color:#0B5B2E}
+.ord{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fff}
+.ord .h{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ord .t{font-weight:700}
+.ord .m{color:var(--muted);font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.ord .nt{margin-top:10px;background:var(--g50);border-radius:10px;padding:10px 12px;font-size:15px;white-space:pre-wrap}
+table.pl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.pl th{text-align:left;color:var(--muted);font-weight:600;padding:5px 6px;border-bottom:1px solid var(--line)}
+table.pl td{padding:7px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:18px 16px}}
+.hide{display:none!important}
+.sw{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:13px;font-weight:700}
+.sw a,.sw b{padding:5px 9px;border-radius:999px;text-decoration:none}.sw b{background:var(--o500);color:#fff}.sw a{color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}.chk input{margin-top:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/ru/" id="home" style="font-weight:800;color:var(--ink);text-decoration:none;font-size:18px">VladisLinks</a>
+  <span class="sp"></span><small id="who"></small>
+  <span class="sw"><a href="/account/">UA</a><a href="/ru/account/">RU</a><a href="/en/account/">EN</a></span>
+  <button class="btn ghost sm hide" id="out" type="button"></button>
+</div></header>
+<main><div class="wrap">
+<div id="v-cfg" class="card hide"></div>
+
+<div id="v-auth" class="login hide">
+ <div class="card">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="ta-in" aria-selected="true"></button><button type="button" role="tab" id="ta-up" aria-selected="false"></button></div>
+  <form id="f-in" autocomplete="on">
+    <label for="i-em" data-t="email"></label><input id="i-em" type="email" autocomplete="username" required>
+    <label for="i-pw" data-t="password"></label><input id="i-pw" type="password" autocomplete="current-password" required>
+    <div class="row" style="margin-top:18px"><button class="btn" type="submit" id="b-in"></button><a href="#" id="forgot" style="font-size:14px"></a></div>
+  </form>
+  <form id="f-up" class="hide" autocomplete="on">
+    <label for="u-nm" data-t="name"></label><input id="u-nm" type="text" autocomplete="name" required maxlength="120">
+    <label for="u-ct" data-t="contactLbl"></label><input id="u-ct" type="text" maxlength="120" placeholder="@telegram / +380…">
+    <label for="u-em" data-t="email"></label><input id="u-em" type="email" autocomplete="email" required>
+    <label for="u-pw" data-t="pwNew"></label><input id="u-pw" type="password" autocomplete="new-password" minlength="8" required>
+    <label class="chk" style="margin-top:16px"><input type="checkbox" id="u-ok" required><span id="u-okt"></span></label>
+    <div class="row" style="margin-top:18px"><button class="btn" type="submit" id="b-up"></button></div>
+  </form>
+  <form id="f-new" class="hide">
+    <h2 data-t="newPwTitle"></h2>
+    <label for="n-pw" data-t="pwNew"></label><input id="n-pw" type="password" autocomplete="new-password" minlength="8" required>
+    <div style="margin-top:18px"><button class="btn" type="submit" data-t="save"></button></div>
+  </form>
+  <div id="m-auth" class="msg hide" role="alert"></div>
+ </div>
+</div>
+
+<div id="v-app" class="hide">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="t-ord" aria-selected="true"></button><button type="button" role="tab" id="t-new" aria-selected="false"></button><button type="button" role="tab" id="t-doc" aria-selected="false"></button><button type="button" role="tab" id="t-prof" aria-selected="false"></button></div>
+
+  <section id="p-ord"><div class="card"><h1 data-t="myOrders"></h1><div id="ord-list"></div><div id="m-ord" class="msg hide"></div></div></section>
+
+  <section id="p-new" class="hide"><div class="card">
+    <h1 data-t="newOrder"></h1><p class="hint" data-t="newHint"></p>
+    <label for="o-sv" data-t="service"></label><select id="o-sv"></select>
+    <label for="o-site" data-t="site"></label><input id="o-site" type="text" placeholder="https://" maxlength="300">
+    <div class="grid2"><div><label for="o-geo" data-t="geo"></label><select id="o-geo"></select></div>
+    <div><label for="o-vol" data-t="volume"></label><input id="o-vol" type="text" maxlength="200"></div></div>
+    <label for="o-msg" data-t="comment"></label><textarea id="o-msg" rows="4" maxlength="3000"></textarea>
+    <div class="row" style="margin-top:18px"><button class="btn" id="b-order" type="button"></button></div>
+    <div id="m-new" class="msg hide" role="status"></div>
+  </div></section>
+
+  <section id="p-doc" class="hide"><div class="card"><h1 data-t="docs"></h1><div id="doc-list"></div></div></section>
+
+  <section id="p-prof" class="hide"><div class="card">
+    <h1 data-t="profile"></h1>
+    <label for="p-nm" data-t="name"></label><input id="p-nm" type="text" maxlength="120">
+    <label for="p-ct" data-t="contactLbl"></label><input id="p-ct" type="text" maxlength="120">
+    <label for="p-co" data-t="company"></label><input id="p-co" type="text" maxlength="120">
+    <label for="p-em" data-t="email"></label><input id="p-em" type="email" disabled>
+    <div class="row" style="margin-top:18px"><button class="btn" id="b-prof" type="button" data-t="save"></button></div>
+    <div id="m-prof" class="msg hide" role="status"></div>
+  </div></section>
+</div>
+</div></main>
+<script>
+(function(){
+var LANG=document.documentElement.lang||'uk',C=window.VL_CONFIG||{},BASE=(C.url||'').replace(/\/$/,''),KEY=C.key||'';
+var PFX=LANG==='uk'?'':'/'+LANG;
+var T={
+uk:{docInv:'Рахунок',docAct:'Акт',docOpen:'Відкрити / PDF',title:'Кабінет клієнта | VladisLinks',signin:'Вхід',signup:'Реєстрація',email:'Пошта',password:'Пароль',pwNew:'Пароль (від 8 символів)',name:'Ім’я',contactLbl:'Контакт (Telegram або телефон)',company:'Компанія / сайт (за бажанням)',
+ login:'Увійти',reg:'Зареєструватися',forgot:'Забули пароль?',logout:'Вийти',consent:'Погоджуюся з <a href="/polityka-konfidentsiinosti/" target="_blank">політикою конфіденційності</a>',
+ tOrd:'Мої замовлення',tNew:'Нове замовлення',tDoc:'Рахунки й акти',tProf:'Профіль',myOrders:'Мої замовлення',newOrder:'Нове замовлення',newHint:'Опишіть, що потрібно. Я перегляну заявку й напишу вам з ціною протягом 2 годин.',
+ service:'Послуга',site:'Ваш сайт',geo:'ГЕО',volume:'Скільки розміщень / бюджет',comment:'Коментар',send:'Надіслати замовлення',save:'Зберегти',profile:'Профіль',docs:'Рахунки й акти',
+ noOrders:'Замовлень поки немає. Створіть перше у вкладці «Нове замовлення».',noDocs:'Рахунків і актів поки немає. Вони з’являться тут після оформлення замовлення.',
+ st:{new:'Нове',in_progress:'У роботі',done:'Виконано',cancelled:'Скасовано'},paid:'Оплачено',unpaid:'Чекає на оплату',price:'Вартість',cur:'грн',note:'Коментар від мене',report:'Звіт про розміщення',noRep:'Розміщень поки немає.',
+ colUrl:'Посилання',colPl:'Майданчик',colDate:'Дата',order:'Замовлення',from:'від',
+ errLogin:'Невірна пошта або пароль.',okSent:'Замовлення надіслано. Я напишу вам найближчим часом.',checkMail:'Ми надіслали лист для підтвердження пошти. Перейдіть за посиланням у листі й увійдіть.',
+ recSent:'Якщо така пошта зареєстрована, ми надіслали лист для відновлення пароля.',newPwTitle:'Новий пароль',pwSaved:'Пароль змінено. Ви увійшли.',profSaved:'Збережено.',errGen:'Щось пішло не так. Спробуйте ще раз.',needSite:'Вкажіть сайт або опишіть задачу в коментарі.',
+ cfg:'Кабінет тимчасово недоступний. Напишіть мені в Telegram: @vladislava_links',pwShort:'Пароль має бути не коротший за 8 символів.',exists:'Така пошта вже зареєстрована. Увійдіть або відновіть пароль.',
+ sv:{forums:'Крауд на форумах',submits:'Профілі й сабміти',catalogs:'Каталоги й дошки оголошень',blogs:'Статті в блогах',outreach:'Аутріч',turnkey:'Лінкбілдинг під ключ',quora:'Відповіді на Quora',ahrefs:'Аналітика Ahrefs',whitelabel:'White label для агенцій',other:'Інше / не знаю, що обрати'},
+ geos:{ua:'Україна',world:'Світ (США, Європа, Азія)',both:'Україна + світ',other:'Інше'}},
+ru:{docInv:'Счёт',docAct:'Акт',docOpen:'Открыть / PDF',title:'Кабинет клиента | VladisLinks',signin:'Вход',signup:'Регистрация',email:'Почта',password:'Пароль',pwNew:'Пароль (от 8 символов)',name:'Имя',contactLbl:'Контакт (Telegram или телефон)',company:'Компания / сайт (по желанию)',
+ login:'Войти',reg:'Зарегистрироваться',forgot:'Забыли пароль?',logout:'Выйти',consent:'Согласен с <a href="/ru/politika-konfidencialnosti/" target="_blank">политикой конфиденциальности</a>',
+ tOrd:'Мои заказы',tNew:'Новый заказ',tDoc:'Счета и акты',tProf:'Профиль',myOrders:'Мои заказы',newOrder:'Новый заказ',newHint:'Опишите, что нужно. Я посмотрю заявку и напишу вам с ценой в течение 2 часов.',
+ service:'Услуга',site:'Ваш сайт',geo:'ГЕО',volume:'Сколько размещений / бюджет',comment:'Комментарий',send:'Отправить заказ',save:'Сохранить',profile:'Профиль',docs:'Счета и акты',
+ noOrders:'Заказов пока нет. Создайте первый во вкладке «Новый заказ».',noDocs:'Счетов и актов пока нет. Они появятся здесь после оформления заказа.',
+ st:{new:'Новый',in_progress:'В работе',done:'Выполнен',cancelled:'Отменён'},paid:'Оплачен',unpaid:'Ожидает оплаты',price:'Стоимость',cur:'грн',note:'Комментарий от меня',report:'Отчёт о размещениях',noRep:'Размещений пока нет.',
+ colUrl:'Ссылка',colPl:'Площадка',colDate:'Дата',order:'Заказ',from:'от',
+ errLogin:'Неверная почта или пароль.',okSent:'Заказ отправлен. Я напишу вам в ближайшее время.',checkMail:'Мы отправили письмо для подтверждения почты. Перейдите по ссылке в письме и войдите.',
+ recSent:'Если такая почта зарегистрирована, мы отправили письмо для восстановления пароля.',newPwTitle:'Новый пароль',pwSaved:'Пароль изменён. Вы вошли.',profSaved:'Сохранено.',errGen:'Что-то пошло не так. Попробуйте ещё раз.',needSite:'Укажите сайт или опишите задачу в комментарии.',
+ cfg:'Кабинет временно недоступен. Напишите мне в Telegram: @vladislava_links',pwShort:'Пароль должен быть не короче 8 символов.',exists:'Такая почта уже зарегистрирована. Войдите или восстановите пароль.',
+ sv:{forums:'Крауд на форумах',submits:'Профили и сабмиты',catalogs:'Каталоги и доски объявлений',blogs:'Статьи в блогах',outreach:'Аутрич',turnkey:'Линкбилдинг под ключ',quora:'Ответы на Quora',ahrefs:'Аналитика Ahrefs',whitelabel:'White label для агентств',other:'Другое / не знаю, что выбрать'},
+ geos:{ua:'Украина',world:'Мир (США, Европа, Азия)',both:'Украина + мир',other:'Другое'}},
+en:{docInv:'Invoice',docAct:'Act',docOpen:'Open / PDF',title:'Client account | VladisLinks',signin:'Sign in',signup:'Register',email:'Email',password:'Password',pwNew:'Password (8+ characters)',name:'Name',contactLbl:'Contact (Telegram or phone)',company:'Company / website (optional)',
+ login:'Sign in',reg:'Create account',forgot:'Forgot password?',logout:'Sign out',consent:'I agree to the <a href="/en/privacy-policy/" target="_blank">privacy policy</a>',
+ tOrd:'My orders',tNew:'New order',tDoc:'Invoices & acts',tProf:'Profile',myOrders:'My orders',newOrder:'New order',newHint:'Tell me what you need. I will review the request and reply with a price within 2 hours.',
+ service:'Service',site:'Your website',geo:'GEO',volume:'How many placements / budget',comment:'Comment',send:'Send order',save:'Save',profile:'Profile',docs:'Invoices & acts',
+ noOrders:'No orders yet. Create your first one in the “New order” tab.',noDocs:'No invoices or acts yet. They will appear here once your order is processed.',
+ st:{new:'New',in_progress:'In progress',done:'Completed',cancelled:'Cancelled'},paid:'Paid',unpaid:'Awaiting payment',price:'Price',cur:'UAH',note:'Note from me',report:'Placement report',noRep:'No placements yet.',
+ colUrl:'Link',colPl:'Platform',colDate:'Date',order:'Order',from:'from',
+ errLogin:'Wrong email or password.',okSent:'Order sent. I will get back to you shortly.',checkMail:'We sent you an email to confirm your address. Follow the link in it, then sign in.',
+ recSent:'If this email is registered, we sent a password reset link.',newPwTitle:'New password',pwSaved:'Password changed. You are signed in.',profSaved:'Saved.',errGen:'Something went wrong. Please try again.',needSite:'Add a website or describe the task in the comment.',
+ cfg:'The account is temporarily unavailable. Message me on Telegram: @vladislava_links',pwShort:'The password must be at least 8 characters.',exists:'This email is already registered. Sign in or reset your password.',
+ sv:{forums:'Forum crowd links',submits:'Profiles & submits',catalogs:'Directories & classifieds',blogs:'Blog articles',outreach:'Outreach',turnkey:'Turnkey link building',quora:'Quora answers',ahrefs:'Ahrefs analytics',whitelabel:'White label for agencies',other:'Other / not sure'},
+ geos:{ua:'Ukraine',world:'Worldwide (USA, Europe, Asia)',both:'Ukraine + worldwide',other:'Other'}}
+}[LANG]||{};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(id,on){$(id).classList.toggle('hide',!on)}
+function msg(id,t,k){var m=$(id);if(!t){m.classList.add('hide');return}m.className='msg '+(k||'ok');m.textContent=t}
+document.title=T.title;
+document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[e.dataset.t]});
+$('ta-in').textContent=T.signin;$('ta-up').textContent=T.signup;$('b-in').textContent=T.login;$('b-up').textContent=T.reg;$('forgot').textContent=T.forgot;$('u-okt').innerHTML=T.consent;
+$('out').textContent=T.logout;$('t-ord').textContent=T.tOrd;$('t-new').textContent=T.tNew;$('t-doc').textContent=T.tDoc;$('t-prof').textContent=T.tProf;$('b-order').textContent=T.send;
+$('home').setAttribute('href',LANG==='uk'?'/':'/'+LANG+'/');
+var sw=document.querySelectorAll('.sw a');sw.forEach(function(a){if(a.getAttribute('href').indexOf(PFX+'/account/')===0&&((LANG==='uk')===(a.getAttribute('href')==='/account/'))){var b=document.createElement('b');b.textContent=a.textContent;a.replaceWith(b)}});
+$('o-sv').innerHTML=Object.keys(T.sv).map(function(k){return'<option value="'+k+'">'+esc(T.sv[k])+'</option>'}).join('');
+$('o-geo').innerHTML=Object.keys(T.geos).map(function(k){return'<option value="'+k+'">'+esc(T.geos[k])+'</option>'}).join('');
+
+/* ---- сесія ---- */
+var LS='vl_acc_session',sess=null,client=null;
+function load(){try{sess=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){sess=null}}
+function save(s){sess=s;try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}}
+function drop(){sess=null;try{localStorage.removeItem(LS)}catch(e){}}
+function tok(j){var u=j.user||{};return{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:u.id||(sess&&sess.uid),email:u.email||(sess&&sess.email)}}
+function authp(path,body,method,token){var h={apikey:KEY,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;return fetch(BASE+'/auth/v1/'+path,{method:method||'POST',headers:h,body:JSON.stringify(body)})}
+function refresh(){if(!sess||!sess.refresh)return Promise.reject();return authp('token?grant_type=refresh_token',{refresh_token:sess.refresh}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){save(tok(j))})}
+function api(method,path,body,extra,retry){
+  var p=(sess&&sess.exp-Date.now()<60000)?refresh():Promise.resolve();
+  return p.then(function(){var h={apikey:KEY,Authorization:'Bearer '+(sess?sess.access:KEY),'Content-Type':'application/json'};for(var k in(extra||{}))h[k]=extra[k];
+    return fetch(BASE+path,{method:method,headers:h,body:body===undefined?undefined:JSON.stringify(body)})}).then(function(r){
+    if(r.status===401&&!retry&&sess)return refresh().then(function(){return api(method,path,body,extra,true)});return r});
+}
+function json(r){if(r.ok)return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null});return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||''}catch(e){}throw new Error(m||String(r.status))})}
+
+/* ---- старт ---- */
+function authMsg(t,k){msg('m-auth',t,k)}
+if(!BASE||!KEY){var c=$('v-cfg');c.textContent=T.cfg;show('v-cfg',true)}
+else{
+  var hash=location.hash.replace(/^#/,''),hp=new URLSearchParams(hash);
+  if(hp.get('access_token')&&hp.get('type')==='recovery'){
+    save({access:hp.get('access_token'),refresh:hp.get('refresh_token'),exp:Date.now()+(Number(hp.get('expires_in'))||3600)*1000,uid:null,email:''});
+    history.replaceState(null,'',location.pathname);show('v-auth',true);show('f-in',false);show('f-up',false);show('f-new',true);document.querySelector('#v-auth .tabs').classList.add('hide');
+  }else{load();if(sess)enter();else show('v-auth',true)}
+}
+function tab(n){['ord','new','doc','prof'].forEach(function(k){$('t-'+k).setAttribute('aria-selected',k===n);show('p-'+k,k===n)});if(n==='ord')loadOrders();if(n==='doc')drawDocs()}
+['ord','new','doc','prof'].forEach(function(k){$('t-'+k).onclick=function(){tab(k)}});
+$('ta-in').onclick=function(){$('ta-in').setAttribute('aria-selected',true);$('ta-up').setAttribute('aria-selected',false);show('f-in',true);show('f-up',false);authMsg('')};
+$('ta-up').onclick=function(){$('ta-up').setAttribute('aria-selected',true);$('ta-in').setAttribute('aria-selected',false);show('f-in',false);show('f-up',true);authMsg('')};
+
+function enter(){
+  show('v-auth',false);show('v-app',true);show('out',true);
+  api('GET','/rest/v1/clients?select=*&id=eq.'+(sess.uid||'')).then(json).then(function(r){
+    client=r&&r[0]||{};$('who').textContent=client.email||sess.email||'';
+    $('p-nm').value=client.name||'';$('p-ct').value=client.contact||'';$('p-co').value=client.company||'';$('p-em').value=client.email||sess.email||'';
+    loadOrders();
+  }).catch(function(){drop();location.reload()});
+}
+$('out').onclick=function(){if(sess)fetch(BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+sess.access}}).catch(function(){});drop();location.reload()};
+
+$('f-in').addEventListener('submit',function(e){
+  e.preventDefault();authMsg('');var b=$('b-in');b.disabled=true;
+  authp('token?grant_type=password',{email:$('i-em').value.trim(),password:$('i-pw').value}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('login');return j})})
+  .then(function(j){save(tok(j));$('i-pw').value='';enter()}).catch(function(){authMsg(T.errLogin,'err')}).then(function(){b.disabled=false});
+});
+$('f-up').addEventListener('submit',function(e){
+  e.preventDefault();authMsg('');
+  if($('u-pw').value.length<8){authMsg(T.pwShort,'err');return}
+  var b=$('b-up');b.disabled=true;
+  authp('signup',{email:$('u-em').value.trim(),password:$('u-pw').value,data:{name:$('u-nm').value.trim(),contact:$('u-ct').value.trim(),lang:LANG}}).then(function(r){return r.json().then(function(j){
+    if(!r.ok)throw new Error(j.msg||j.message||j.error_description||'x');return j})})
+  .then(function(j){
+    if(j.access_token){save(tok(j));enter()}
+    else if(j.user&&Array.isArray(j.user.identities)&&!j.user.identities.length){authMsg(T.exists,'err')}
+    else if(j.identities&&!j.identities.length){authMsg(T.exists,'err')}
+    else authMsg(T.checkMail,'ok');
+  }).catch(function(er){authMsg(/already|registered/i.test(er.message)?T.exists:(/password/i.test(er.message)?T.pwShort:T.errGen),'err')}).then(function(){b.disabled=false});
+});
+$('forgot').onclick=function(e){
+  e.preventDefault();var em=$('i-em').value.trim();if(!em){$('i-em').focus();return}
+  authp('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em}).then(function(){authMsg(T.recSent,'ok')}).catch(function(){authMsg(T.errGen,'err')});
+};
+$('f-new').addEventListener('submit',function(e){
+  e.preventDefault();if($('n-pw').value.length<8){authMsg(T.pwShort,'err');return}
+  authp('user',{password:$('n-pw').value},'PUT',sess.access).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;return j})}).then(function(j){
+    sess.uid=j.id;sess.email=j.email;save(sess);show('f-new',false);document.querySelector('#v-auth .tabs').classList.remove('hide');enter();
+  }).catch(function(){authMsg(T.errGen,'err')});
+});
+
+/* ---- замовлення ---- */
+var orders=[],places={};
+function loadOrders(){
+  api('GET','/rest/v1/orders?select=*&order=created_at.desc').then(json).then(function(rows){
+    orders=rows||[];
+    return api('GET','/rest/v1/placements?select=*&order=placed_at.asc').then(json);
+  }).then(function(pl){places={};(pl||[]).forEach(function(p){(places[p.order_id]=places[p.order_id]||[]).push(p)});drawOrders()})
+  .catch(function(){msg('m-ord',T.errGen,'err')});
+}
+function fmtDate(d){try{return new Date(d).toLocaleDateString(LANG==='uk'?'uk-UA':LANG==='ru'?'ru-RU':'en-GB')}catch(e){return d}}
+function drawOrders(){
+  var el=$('ord-list');
+  if(!orders.length){el.innerHTML='<p class="hint" style="margin-top:14px">'+esc(T.noOrders)+'</p>';return}
+  el.innerHTML=orders.map(function(o){
+    var pl=places[o.id]||[];
+    var rep=pl.length?'<div class="scroll"><table class="pl"><thead><tr><th>'+esc(T.colUrl)+'</th><th>'+esc(T.colPl)+'</th><th>'+esc(T.colDate)+'</th></tr></thead><tbody>'+pl.map(function(p){var u=/^https?:\/\//i.test(p.url)?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener nofollow">'+esc(p.url)+'</a>':esc(p.url);return'<tr><td>'+u+'</td><td>'+esc(p.platform)+'</td><td>'+esc(fmtDate(p.placed_at))+'</td></tr>'}).join('')+'</tbody></table></div>':'';
+    return'<div class="ord"><div class="h"><span class="t">'+esc(T.order)+' №'+o.num+(T.sv[o.service]?' · '+esc(T.sv[o.service]):'')+'</span><span class="row"><span class="badge '+o.status+'">'+esc(T.st[o.status]||o.status)+'</span>'+(o.price!=null?'<span class="badge '+(o.paid?'paid':'')+'">'+esc(o.paid?T.paid:T.unpaid)+'</span>':'')+'</span></div>'+
+     '<div class="m mono">'+esc(fmtDate(o.created_at))+(o.site?' · '+esc(o.site):'')+(o.price!=null?' · '+esc(T.price)+': '+o.price+' '+esc(T.cur):'')+'</div>'+
+     (o.message?'<div class="m">'+esc(o.message)+'</div>':'')+
+     (o.note_for_client?'<div class="nt"><b>'+esc(T.note)+':</b> '+esc(o.note_for_client)+'</div>':'')+
+     '<div style="margin-top:12px"><b style="font-size:14px">'+esc(T.report)+'</b>'+(rep||'<p class="hint">'+esc(T.noRep)+'</p>')+'</div></div>';
+  }).join('');
+}
+function drawDocs(){
+  api('GET','/rest/v1/documents?select=id,type,num,issued_at,total&order=issued_at.desc,created_at.desc').then(json).then(function(r){
+    $('doc-list').innerHTML=(r||[]).length?'<table class="pl"><tbody>'+r.map(function(d){return'<tr><td><b>'+esc(d.type==='invoice'?T.docInv:T.docAct)+' №'+esc(d.num)+'</b><div class="hint">'+esc(fmtDate(d.issued_at))+' · '+Number(d.total).toLocaleString(LANG==='en'?'en-GB':'uk-UA',{minimumFractionDigits:2})+' '+esc(T.cur)+'</div></td><td style="text-align:right"><a class="btn ghost sm" href="/doc/#'+d.id+'" target="_blank" rel="noopener">'+esc(T.docOpen)+'</a></td></tr>'}).join('')+'</tbody></table>':'<p class="hint" style="margin-top:14px">'+esc(T.noDocs)+'</p>';
+  }).catch(function(){$('doc-list').innerHTML='<p class="hint">'+esc(T.errGen)+'</p>'});
+}
+$('b-order').onclick=function(){
+  var site=$('o-site').value.trim(),m=$('o-msg').value.trim();
+  if(!site&&!m){msg('m-new',T.needSite,'err');return}
+  var b=$('b-order');b.disabled=true;msg('m-new','');
+  var row={client_id:sess.uid,name:(client&&client.name)||'',contact:(client&&client.contact)||'',email:(client&&client.email)||sess.email||'',site:site,service:$('o-sv').value,geo:T.geos[$('o-geo').value]||'',volume:$('o-vol').value.trim(),message:m,source:'cabinet',lang:LANG,status:'new'};
+  api('POST','/rest/v1/orders',row,{Prefer:'return=minimal'}).then(json).then(function(){
+    $('o-site').value='';$('o-vol').value='';$('o-msg').value='';msg('m-new',T.okSent,'ok');
+    if(C.notify&&/^https?:/.test(C.notify))try{fetch(C.notify,{method:'POST',mode:'no-cors',body:new URLSearchParams({name:row.name,contact:row.contact,site:row.site,message:'[кабінет] '+(T.sv[row.service]||'')+' / '+row.geo+' / '+row.volume+' / '+row.message,page:location.href})}).catch(function(){})}catch(e){}
+  }).catch(function(){msg('m-new',T.errGen,'err')}).then(function(){b.disabled=false});
+};
+$('b-prof').onclick=function(){
+  api('PATCH','/rest/v1/clients?id=eq.'+sess.uid,{name:$('p-nm').value.trim(),contact:$('p-ct').value.trim(),company:$('p-co').value.trim()},{Prefer:'return=minimal'}).then(json).then(function(){
+    client.name=$('p-nm').value.trim();client.contact=$('p-ct').value.trim();msg('m-prof',T.profSaved,'ok')}).catch(function(){msg('m-prof',T.errGen,'err')});
+};
+})();
+</script>
+</body>
+</html>

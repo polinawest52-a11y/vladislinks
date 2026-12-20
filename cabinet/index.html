@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Кабінет | VladisLinks</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/vl-config.js"></script>
+<script src="/vl-blog.js"></script>
+<style>
+:root{--ink:#0B2A1E;--g900:#0B3B2A;--g700:#14583F;--g600:#1E7B4F;--g200:#BFD9C9;--g100:#E6F3EA;--g50:#F5FAF6;--o500:#FF6A1F;--o700:#B83A0A;--muted:#4A6358;--line:#DCE8E0;--red:#B3261E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--g50);line-height:1.5;font-size:16px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+header.top b{font-size:18px}
+header.top .sp{flex:1}
+header.top small{color:var(--muted)}
+a{color:var(--g600)}
+main{padding:28px 0 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 4px}
+p.hint{color:var(--muted);margin:4px 0 0;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,[contenteditable]:focus{outline:2px solid var(--g600);outline-offset:1px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;background:var(--o500);color:#fff}
+.btn:hover{background:var(--o700)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--g100)}
+.btn.sm{padding:7px 14px;font-size:14px}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #e9c4c1}
+.btn.danger:hover{background:#fbeceb}
+.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--g900);color:#fff;border-color:var(--g900)}
+.msg{margin-top:14px;padding:11px 14px;border-radius:12px;font-size:15px}
+.msg.ok{background:var(--g100);color:var(--g900)}
+.msg.err{background:#fbeceb;color:var(--red)}
+.login{max-width:430px;margin:48px auto}
+table.pr{width:100%;border-collapse:collapse;margin-top:14px}
+table.pr th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.pr td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.pr input{max-width:130px;text-align:right}
+table.pr td.usd{color:var(--muted);white-space:nowrap}
+table.pr tr.grp td{background:var(--g50);font-weight:700;font-size:14px;color:var(--g700)}
+.scroll{overflow-x:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.list .it{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list .it:last-child{border-bottom:0}
+.list .t{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-right:6px;background:var(--g100);color:var(--g700)}
+.badge.draft{background:#fff1e8;color:var(--o700)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:18px 16px}}
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--g50)}
+.tb button{font:inherit;font-weight:700;min-width:38px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--ink);padding:0 10px}
+.tb button:hover{background:var(--g100)}
+#ed{min-height:340px;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:16px 18px;background:#fff;overflow-wrap:anywhere}
+#src{min-height:340px;font-family:"JetBrains Mono",monospace;font-size:13px;border-radius:0 0 12px 12px}
+#ed img,.vlp img{max-width:100%;height:auto;border-radius:12px}
+#ed h2,#ed h3{margin:1em 0 .4em}
+#ed blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid var(--g200);color:var(--muted)}
+.cover-prev{margin-top:10px;max-height:180px;border-radius:12px;display:block}
+.cnt{font-size:13px;color:var(--muted);margin-top:4px}
+.cnt.bad{color:var(--red)}
+.hide{display:none!important}
+.badge.new{background:#fff1e8;color:var(--o700)}.badge.cancelled{background:#eee;color:#666}.badge.paid{background:#dff3e6;color:#0B5B2E}
+table.pl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.pl th{text-align:left;color:var(--muted);font-weight:600;padding:5px 6px;border-bottom:1px solid var(--line)}table.pl td{padding:7px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.stat span{background:var(--g50);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:15px;margin-top:12px}.kv b{color:var(--muted);font-weight:600}.kv span{overflow-wrap:anywhere}
+@media(max-width:640px){.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Кабінет VladisLinks</b><span class="sp"></span><small id="who"></small><a href="/" class="btn ghost sm" style="text-decoration:none">← На сайт</a><button class="btn ghost sm hide" id="out" type="button">Вийти</button></div></header>
+<main><div class="wrap">
+
+<div id="v-cfg" class="card hide"><h2>Кабінет ще не підключено</h2><p class="hint">У файлі <span class="mono">vl-config.js</span> не заповнені адреса та ключ Supabase. Дивись інструкцію в файлі «ІНСТРУКЦІЯ-КАБІНЕТ.txt».</p></div>
+
+<div id="v-login" class="card login hide">
+  <h1>Вхід</h1><p class="hint">Тільки для власниці сайту.</p>
+  <form id="f-login" autocomplete="on">
+    <label for="em">Пошта</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" required>
+    <div style="margin-top:20px"><button class="btn" type="submit" id="b-login">Увійти</button></div>
+    <div id="m-login" class="msg err hide" role="alert"></div>
+  </form>
+</div>
+
+<div id="v-app" class="hide">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="t-prices" aria-selected="true">Ціни</button><button type="button" role="tab" id="t-orders" aria-selected="false">Замовлення <span class="badge new hide" id="n-new"></span></button><button type="button" role="tab" id="t-clients" aria-selected="false">Клієнти</button><button type="button" role="tab" id="t-posts" aria-selected="false">Статті</button><button type="button" role="tab" id="t-rev" aria-selected="false">Відгуки</button><button type="button" role="tab" id="t-req" aria-selected="false">Реквізити</button></div>
+
+  <section id="p-prices" class="card">
+    <h1>Ціни на сайті</h1>
+    <p class="hint">Вказуй ціни в гривнях. На англійській версії вони самі перераховуються в долари за курсом нижче. Зміни з’являються на сайті одразу після збереження (у відвідувачів, які вже відкривали сайт, — при наступному заході).</p>
+    <div class="scroll"><table class="pr" id="tbl"><thead><tr><th>Послуга</th><th style="text-align:right">Ціна, грн</th><th>На EN, $</th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="b-prices" type="button">Зберегти ціни</button></div>
+    <div id="m-prices" class="msg hide" role="status"></div>
+    <p class="hint" style="margin-top:18px">Увага: ціни у заголовках сторінок і в описах для Google (title, description) та у структурованих даних зберігаються в самих файлах сайту. Вони міняються тільки після нового деплою.</p>
+  </section>
+
+  <section id="p-orders" class="hide">
+    <div id="orders-list" class="card">
+      <div class="row" style="justify-content:space-between"><div><h1>Замовлення і заявки</h1><p class="hint">Заявки з форм на сайті й замовлення з кабінетів клієнтів.</p></div><button class="btn" id="b-onew" type="button">+ Замовлення вручну</button></div>
+      <div class="stat" id="ostat"></div>
+      <div class="row" style="margin-top:16px"><select id="f-st" style="max-width:200px"><option value="">Усі статуси</option><option value="new">Нові</option><option value="in_progress">У роботі</option><option value="done">Виконані</option><option value="cancelled">Скасовані</option></select><input id="f-q" type="text" placeholder="Пошук: ім’я, контакт, сайт" style="flex:1;min-width:180px"><span id="f-cl" class="badge hide"></span></div>
+      <div class="list" id="olist" style="margin-top:8px"></div>
+      <div id="m-olist" class="msg hide" role="status"></div>
+    </div>
+    <div id="order-edit" class="card hide">
+      <div class="row" style="justify-content:space-between"><h1 id="oe-h">Замовлення</h1><button class="btn ghost sm" id="oe-back" type="button">← До списку</button></div>
+      <div id="oe-info"></div>
+      <div id="oe-manual" class="hide">
+        <div class="grid2"><div><label for="om-nm">Ім’я</label><input id="om-nm" type="text"></div><div><label for="om-ct">Контакт</label><input id="om-ct" type="text"></div></div>
+        <div class="grid2"><div><label for="om-site">Сайт</label><input id="om-site" type="text"></div><div><label for="om-sv">Послуга</label><select id="om-sv"></select></div></div>
+        <label for="om-msg">Опис</label><textarea id="om-msg" rows="2"></textarea>
+      </div>
+      <div class="grid2" style="margin-top:6px">
+        <div><label for="oe-st">Статус</label><select id="oe-st"><option value="new">Нове</option><option value="in_progress">У роботі</option><option value="done">Виконано</option><option value="cancelled">Скасовано</option></select></div>
+        <div><label for="oe-pr">Вартість, грн (порожньо = ще не названо)</label><input id="oe-pr" type="number" min="0" step="1"></div>
+      </div>
+      <label class="row" style="font-weight:600;margin-top:14px"><input type="checkbox" id="oe-paid" style="width:auto"> Оплачено</label>
+      <label for="oe-cl">Клієнт з кабінету</label><select id="oe-cl"></select>
+      <label for="oe-nc">Коментар для клієнта (він побачить у своєму кабінеті)</label><textarea id="oe-nc" rows="2"></textarea>
+      <label for="oe-na">Моя нотатка (бачу тільки я)</label><textarea id="oe-na" rows="2"></textarea>
+      <div class="row" style="margin-top:16px"><button class="btn" id="oe-save" type="button">Зберегти</button></div>
+      <div id="m-oe" class="msg hide" role="status"></div>
+      <div id="oe-pl" class="hide" style="margin-top:26px"><h2>Звіт про розміщення</h2><p class="hint">Клієнт бачить цей список у своєму кабінеті.</p>
+        <div class="scroll"><table class="pl"><thead><tr><th>Посилання</th><th>Майданчик</th><th>Анкор</th><th>Дата</th><th></th></tr></thead><tbody id="pl-body"></tbody></table></div>
+        <div class="grid2" style="margin-top:12px"><div><label for="pl-u">Посилання (де розміщено)</label><input id="pl-u" type="text" placeholder="https://"></div><div><label for="pl-p">Майданчик</label><input id="pl-p" type="text"></div></div>
+        <div class="grid2"><div><label for="pl-a">Анкор (необов’язково)</label><input id="pl-a" type="text"></div><div><label for="pl-d">Дата</label><input id="pl-d" type="date"></div></div>
+        <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="pl-add" type="button">Додати розміщення</button></div>
+        <label for="pl-bulk" style="margin-top:20px">Або вставте багато посилань (по одному в рядок) — майданчик береться з адреси</label><textarea id="pl-bulk" rows="3"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="pl-bulkb" type="button">Додати списком</button></div>
+        <div id="m-pl" class="msg hide" role="status"></div>
+      </div>
+      <div id="oe-docs" class="hide" style="margin-top:30px"><h2>Рахунки й акти</h2><p class="hint">Клієнт бачить їх у своєму кабінеті (якщо замовлення прив’язане до його кабінету).</p>
+        <div id="doc-rows"></div>
+        <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="d-inv" type="button">+ Рахунок</button><button class="btn ghost sm" id="d-act" type="button">+ Акт</button></div>
+        <div id="d-form" class="hide" style="margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--g50)">
+          <h2 id="d-h" style="font-size:18px"></h2>
+          <div class="grid2"><div><label for="d-num">Номер</label><input id="d-num" type="text"></div><div><label for="d-date">Дата</label><input id="d-date" type="date"></div></div>
+          <div class="grid2"><div><label for="d-bn">Платник (назва / ПІБ / компанія)</label><input id="d-bn" type="text"></div><div><label for="d-bt">ІПН/ЄДРПОУ платника (за бажанням)</label><input id="d-bt" type="text"></div></div>
+          <label for="d-ba">Адреса платника (за бажанням)</label><input id="d-ba" type="text">
+          <label>Позиції</label><div id="d-items"></div>
+          <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="d-addrow" type="button">+ Рядок</button><b id="d-tot" style="margin-left:auto"></b></div>
+          <div class="row" style="margin-top:14px"><button class="btn" id="d-save" type="button">Створити</button><button class="btn ghost sm" id="d-cancel" type="button">Скасувати</button></div>
+          <div id="m-d" class="msg hide" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="p-clients" class="hide"><div class="card"><h1>Клієнти</h1><p class="hint">Усі, хто зареєструвався в кабінеті клієнта.</p><div class="scroll"><table class="pl" id="ctbl"><thead><tr><th>Ім’я</th><th>Контакти</th><th>Замовлень</th><th>Оплачено, грн</th><th></th></tr></thead><tbody></tbody></table></div><div id="m-cl" class="msg hide"></div></div></section>
+
+  <section id="p-rev" class="hide"><div class="card"><div class="row" style="justify-content:space-between"><div><h1>Відгуки</h1><p class="hint">Показуються на сторінці «Кейси» кожної мови. Скопіюй відгук із Freelancehunt і встав сюди.</p></div><button class="btn" id="rv-new" type="button">+ Новий відгук</button></div>
+    <div id="rv-form" class="hide" style="margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--g50)">
+      <div class="grid2"><div><label for="rv-a">Ім’я клієнта</label><input id="rv-a" type="text"></div><div><label for="rv-r">Роль / компанія (за бажанням)</label><input id="rv-r" type="text"></div></div>
+      <label for="rv-t">Текст відгуку</label><textarea id="rv-t" rows="4"></textarea>
+      <div class="grid2"><div><label for="rv-s">Оцінка</label><select id="rv-s"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div><label for="rv-l">Мова, де показувати</label><select id="rv-l"><option value="all">Усі мови</option><option value="uk">Тільки українська</option><option value="ru">Тільки російська</option><option value="en">Тільки англійська</option></select></div></div>
+      <div class="grid2"><div><label for="rv-src">Джерело</label><input id="rv-src" type="text" value="Freelancehunt"></div><div><label for="rv-u">Посилання на відгук (за бажанням)</label><input id="rv-u" type="text" placeholder="https://freelancehunt.com/…"></div></div>
+      <div class="grid2"><div><label for="rv-d">Дата відгуку</label><input id="rv-d" type="date"></div><div><label for="rv-o">Порядок (менше = вище)</label><input id="rv-o" type="number" value="0"></div></div>
+      <label class="row" style="font-weight:600;margin-top:14px"><input type="checkbox" id="rv-p" style="width:auto" checked> Показувати на сайті</label>
+      <div class="row" style="margin-top:14px"><button class="btn" id="rv-save" type="button">Зберегти</button><button class="btn ghost sm" id="rv-cancel" type="button">Скасувати</button></div>
+    </div>
+    <div id="m-rv" class="msg hide" role="status"></div><div class="list" id="rv-list" style="margin-top:10px"></div></div></section>
+
+  <section id="p-req" class="hide"><div class="card"><h1>Реквізити для рахунків і актів</h1><p class="hint">Підставляються у кожен новий документ (у вже створених лишаються ті, що були на момент створення).</p>
+    <label for="rq-name">Назва отримувача</label><input id="rq-name" type="text">
+    <div class="grid2"><div><label for="rq-iban">IBAN</label><input id="rq-iban" type="text"></div><div><label for="rq-tax">ІПН/ЄДРПОУ</label><input id="rq-tax" type="text"></div></div>
+    <div class="grid2"><div><label for="rq-bank">Банк</label><input id="rq-bank" type="text"></div><div><label for="rq-mfo">МФО</label><input id="rq-mfo" type="text"></div></div>
+    <div class="grid2"><div><label for="rq-bed">ЄДРПОУ банку</label><input id="rq-bed" type="text"></div><div><label for="rq-addr">Адреса (за бажанням)</label><input id="rq-addr" type="text"></div></div>
+    <div class="grid2"><div><label for="rq-mail">Email</label><input id="rq-mail" type="text"></div><div><label for="rq-ph">Телефон</label><input id="rq-ph" type="text"></div></div>
+    <label for="rq-basis">Підстава (з’являється в документах)</label><input id="rq-basis" type="text">
+    <label for="rq-note">Примітка під сумою (наприклад «Без ПДВ»; порожньо, якщо не потрібна)</label><input id="rq-note" type="text">
+    <div class="grid2"><div><label for="rq-ci">Останній номер рахунку (наступний буде +1)</label><input id="rq-ci" type="number" min="0"></div><div><label for="rq-ca">Останній номер акту</label><input id="rq-ca" type="number" min="0"></div></div>
+    <div class="row" style="margin-top:18px"><button class="btn" id="rq-save" type="button">Зберегти</button></div><div id="m-rq" class="msg hide" role="status"></div></div></section>
+
+  <section id="p-posts" class="hide">
+    <div id="posts-list" class="card">
+      <div class="row" style="justify-content:space-between"><div><h1>Статті й кейси</h1><p class="hint">Статті йдуть у «Блог», кейси на сторінку «Кейси». У кожної мови свій список.</p></div><div class="row"><button class="btn ghost sm" id="b-sm" type="button">Скачати sitemap.xml</button><button class="btn" id="b-new" type="button">+ Нова стаття / кейс</button></div></div>
+      <div class="list" id="plist" style="margin-top:12px"></div>
+      <div id="m-list" class="msg hide" role="status"></div>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><label for="bh-url">Автооновлення сайту (посилання Netlify Build Hook)</label><div class="row"><input id="bh-url" type="text" style="flex:1;min-width:200px" placeholder="https://api.netlify.com/build_hooks/…" autocapitalize="off" spellcheck="false"><button class="btn ghost sm" type="button" id="bh-save">Зберегти</button></div><p class="hint">Після збереження чи видалення статті кабінет сам запускає збірку сайту на Netlify (займає 1–2 хвилини), і сторінки статей стають готовими для Google.</p><div id="m-bh" class="msg hide" role="status"></div></div>
+      <p class="hint">Щоб нові статті потрапили в Google: натисни «Скачати sitemap.xml», заміни цим файлом sitemap.xml у папці сайту й зроби деплой.</p>
+    </div>
+
+    <div id="post-edit" class="card hide">
+      <div class="row" style="justify-content:space-between"><h1 id="ed-h">Нова стаття</h1><button class="btn ghost sm" id="b-back" type="button">← До списку</button></div>
+      <div class="grid2"><div><label for="e-kind">Розділ</label><select id="e-kind"><option value="post">Стаття (Блог)</option><option value="case">Кейс (Кейси)</option></select></div><div id="e-mwrap" class="hide"><label for="e-metric">Ключовий результат (на картці кейсу)</label><input id="e-metric" type="text" maxlength="80" placeholder="DR з 2 до 28"></div></div>
+      <div class="grid2">
+        <div><label for="e-lang">Мова</label><select id="e-lang"><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option></select></div>
+        <div><label for="e-slug">Адреса (латиницею)</label><input id="e-slug" type="text" placeholder="how-crowd-links-work" autocapitalize="off" spellcheck="false"><div class="cnt" id="e-url"></div></div>
+      </div>
+      <label for="e-title">Заголовок</label><input id="e-title" type="text" maxlength="160">
+      <label for="e-desc">Короткий опис (для Google і соцмереж)</label><textarea id="e-desc" rows="2" maxlength="300"></textarea><div class="cnt" id="e-dcnt"></div>
+      <label for="e-cover">Обкладинка (адреса картинки)</label>
+      <div class="row"><input id="e-cover" type="text" style="flex:1;min-width:200px" placeholder="https://… або завантаж файл"><button class="btn ghost sm" type="button" id="b-cover">Завантажити</button></div>
+      <img id="cover-prev" class="cover-prev hide" alt="">
+      <fieldset class="card" style="margin-top:22px;background:var(--g50)">
+        <legend style="font-weight:700;padding:0 8px">Налаштування для пошуку (мета-теги)</legend>
+        <p class="hint" style="margin-top:0">Якщо лишити порожнім, візьмуться заголовок і короткий опис зверху.</p>
+        <label for="e-st">Meta title (заголовок у Google)</label><input id="e-st" type="text" maxlength="120"><div class="cnt" id="e-stc"></div>
+        <label for="e-sd">Meta description (опис у Google)</label><textarea id="e-sd" rows="2" maxlength="300"></textarea><div class="cnt" id="e-sdc"></div>
+        <div id="snip" style="margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px"><div class="mono" id="sn-u" style="font-size:12px;color:var(--muted);overflow-wrap:anywhere"></div><div id="sn-t" style="color:#1a0dab;font-size:19px;margin:2px 0"></div><div id="sn-d" style="font-size:14px;color:#4d5156"></div></div>
+        <label class="row" style="margin-top:14px;font-weight:600"><input type="checkbox" id="e-ni" style="width:auto"> Не індексувати цю статтю (noindex)</label>
+      </fieldset>
+      <label>Текст статті</label>
+      <div class="tb" id="tb">
+        <button type="button" data-c="h2" title="Заголовок">H2</button><button type="button" data-c="h3" title="Підзаголовок">H3</button><button type="button" data-c="p" title="Звичайний абзац">¶</button>
+        <button type="button" data-c="bold" title="Жирний"><b>B</b></button><button type="button" data-c="italic" title="Курсив"><i>I</i></button>
+        <button type="button" data-c="ul" title="Список">• —</button><button type="button" data-c="ol" title="Нумерований список">1.</button><button type="button" data-c="quote" title="Цитата">«»</button>
+        <button type="button" data-c="link" title="Посилання">🔗</button><button type="button" data-c="unlink" title="Прибрати посилання">⛓</button><button type="button" data-c="img" title="Вставити картинку">🖼</button>
+        <button type="button" data-c="clear" title="Прибрати форматування">Tx</button><button type="button" data-c="src" title="Показати код">&lt;/&gt;</button>
+      </div>
+      <div id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Текст статті"></div>
+      <textarea id="src" class="hide" spellcheck="false"></textarea>
+      <label class="row" style="margin-top:18px;font-weight:600"><input type="checkbox" id="e-pub" style="width:auto"> Опублікувати (інакше це чернетка, її бачиш тільки ти)</label>
+      <div class="row" style="margin-top:18px"><button class="btn" id="b-save" type="button">Зберегти</button><a id="a-view" class="hide" target="_blank" rel="noopener">Відкрити на сайті</a></div>
+      <div id="m-edit" class="msg hide" role="status"></div>
+    </div>
+  </section>
+</div>
+<input type="file" id="file" accept="image/*" class="hide">
+</div></main>
+<script>
+(function(){
+var C=window.VL_CONFIG||{}, BASE=(C.url||'').replace(/\/$/,''), KEY=C.key||'';
+var $=function(i){return document.getElementById(i)};
+var LS='vl_cab_session';
+var sess=null;
+function show(id,on){$(id).classList.toggle('hide',!on)}
+function msg(id,text,kind){var m=$(id);if(!text){m.classList.add('hide');return}m.className='msg '+(kind||'ok');m.textContent=text}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- сесія ---------- */
+function saveSess(s){sess=s;try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}}
+function loadSess(){try{sess=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){sess=null}}
+function clearSess(){sess=null;try{localStorage.removeItem(LS)}catch(e){}}
+function tokenResp(j){return{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(sess&&sess.email)||''}}
+function auth(path,body){return fetch(BASE+'/auth/v1/'+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})}
+function refresh(){
+  if(!sess||!sess.refresh)return Promise.reject(new Error('no session'));
+  return auth('token?grant_type=refresh_token',{refresh_token:sess.refresh}).then(function(r){
+    if(!r.ok)throw new Error('refresh');return r.json()}).then(function(j){saveSess(tokenResp(j))});
+}
+function api(method,path,body,extra,retry){
+  var p=(sess&&sess.exp-Date.now()<60000)?refresh():Promise.resolve();
+  return p.then(function(){
+    var h={apikey:KEY};var _t=sess?sess.access:(/^eyJ/.test(KEY)?KEY:'');if(_t)h.Authorization='Bearer '+_t;
+    if(body!==undefined&&!(body instanceof Blob))h['Content-Type']='application/json';
+    for(var k in (extra||{}))h[k]=extra[k];
+    return fetch(BASE+path,{method:method,headers:h,body:body===undefined?undefined:(body instanceof Blob?body:JSON.stringify(body))});
+  }).then(function(r){
+    if(r.status===401&&!retry&&sess){return refresh().then(function(){return api(method,path,body,extra,true)})}
+    return r;
+  });
+}
+function jsonOrThrow(r){
+  if(r.ok)return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null});
+  return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||''}catch(e){}throw new Error(m||('Помилка '+r.status))});
+}
+
+/* ---------- старт ---------- */
+if(!BASE||!KEY){show('v-cfg',true)}
+else{
+  loadSess();
+  if(sess){enter()}else{show('v-login',true)}
+}
+function enter(){
+  api('POST','/rest/v1/rpc/is_admin',{}).then(jsonOrThrow).then(function(ok){
+    if(ok!==true){clearSess();show('v-app',false);show('out',false);show('v-login',true);msg('m-login','Ця пошта не має доступу до кабінету власниці. Клієнти входять тут: /account/','err');return}
+    show('v-login',false);show('v-app',true);show('out',true);$('who').textContent=sess.email||'';
+    loadPrices();loadOrdersAdmin();
+  }).catch(function(er){clearSess();show('v-login',true);msg('m-login','Не вдалося перевірити доступ: '+er.message,'err')});
+}
+$('f-login').addEventListener('submit',function(e){
+  e.preventDefault();msg('m-login','');var b=$('b-login');b.disabled=true;
+  auth('token?grant_type=password',{email:$('em').value.trim(),password:$('pw').value}).then(function(r){
+    return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Не вдалося увійти');return j})
+  }).then(function(j){saveSess(tokenResp(j));$('pw').value='';enter()})
+  .catch(function(er){var t=er.message;if(/invalid login/i.test(t))t='Невірна пошта або пароль.';msg('m-login',t,'err')})
+  .then(function(){b.disabled=false});
+});
+$('out').addEventListener('click',function(){
+  if(sess)fetch(BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+sess.access}}).catch(function(){});
+  clearSess();location.reload();
+});
+
+/* ---------- вкладки ---------- */
+function tab(n){
+  ['prices','orders','clients','posts','rev','req'].forEach(function(k){$('t-'+k).setAttribute('aria-selected',k===n);show('p-'+k,k===n)});
+  if(n==='req')loadReq();
+  if(n==='rev')loadRev();
+  if(n==='posts'&&!postsLoaded)loadPosts();
+  if(n==='orders'||n==='clients')loadOrdersAdmin();
+}
+['prices','orders','clients','posts','rev','req'].forEach(function(k){$('t-'+k).onclick=function(){tab(k)}});
+
+/* ---------- ціни ---------- */
+var PR=[
+ ['Крауд на форумах',[['forums_ua_1','Україна, 1 пост у темі',40],['forums_ua_2','Україна, 2 пости',50],['forums_ua_3','Україна, 3 пости',60],['forums_w_1','Світ, 1 пост',60],['forums_w_2','Світ, 2 пости',85],['forums_w_3','Світ, 3 пости',100]]],
+ ['Профілі й сабміти',[['submits_ua','Україна',50],['submits_w','Світ',90]]],
+ ['Каталоги й дошки оголошень',[['catalogs_ua','Україна',100],['catalogs_w','Світ',200]]],
+ ['Статті в блогах',[['blogs_ua','Україна',100],['blogs_w','Світ',200]]],
+ ['Інше',[['outreach','Аутріч (від)',800],['quora','Відповіді на Quora',300],['ahrefs','Аналітика Ahrefs, за один пункт',50]]]
+];
+var cur={},rate=41.5;
+function usd(v,r){var x=v/r;return x<10?(Math.round(x*10)/10):Math.round(x)}
+function loadPrices(){
+  api('GET','/rest/v1/prices?select=key,value').then(jsonOrThrow).then(function(rows){
+    rows.forEach(function(x){if(x.key==='usd_rate')rate=Number(x.value);else cur[x.key]=Number(x.value)});
+    drawPrices();
+  }).catch(function(er){
+    if(/JWT|expired|401/i.test(er.message)){clearSess();location.reload();return}
+    msg('m-prices','Не вдалося завантажити ціни: '+er.message,'err');drawPrices();
+  });
+}
+function drawPrices(){
+  var tb=document.querySelector('#tbl tbody'),h='';
+  PR.forEach(function(g){
+    h+='<tr class="grp"><td colspan="3">'+esc(g[0])+'</td></tr>';
+    g[1].forEach(function(r){
+      var v=cur[r[0]]!=null?cur[r[0]]:r[2];
+      h+='<tr><td>'+esc(r[1])+'</td><td style="text-align:right"><input type="number" min="1" step="1" inputmode="numeric" data-k="'+r[0]+'" value="'+v+'" aria-label="'+esc(g[0]+': '+r[1])+'"></td><td class="usd" data-u="'+r[0]+'">$'+usd(v,rate)+'</td></tr>';
+    });
+  });
+  h+='<tr class="grp"><td colspan="3">Курс для англійської версії</td></tr><tr><td>1 долар = … грн</td><td style="text-align:right"><input type="number" min="1" step="0.1" inputmode="decimal" id="rate" value="'+rate+'" aria-label="Курс долара"></td><td></td></tr>';
+  tb.innerHTML=h;
+  tb.oninput=function(){
+    var r=Number($('rate').value)||41.5;
+    tb.querySelectorAll('input[data-k]').forEach(function(i){var u=tb.querySelector('[data-u="'+i.dataset.k+'"]');if(u)u.textContent='$'+usd(Number(i.value)||0,r)});
+  };
+}
+$('b-prices').onclick=function(){
+  var rows=[],bad=false;
+  document.querySelectorAll('#tbl input[data-k]').forEach(function(i){var v=Number(i.value);if(!(v>0)){bad=true}rows.push({key:i.dataset.k,value:v})});
+  var r=Number($('rate').value);if(!(r>0))bad=true;
+  if(bad){msg('m-prices','Перевір поля: у всіх цінах і в курсі має бути число більше нуля.','err');return}
+  rows.push({key:'usd_rate',value:r});
+  var b=$('b-prices');b.disabled=true;msg('m-prices','');
+  api('POST','/rest/v1/prices?on_conflict=key',rows,{Prefer:'resolution=merge-duplicates,return=minimal'}).then(jsonOrThrow).then(function(){
+    rows.forEach(function(x){if(x.key==='usd_rate')rate=x.value;else cur[x.key]=x.value});
+    try{localStorage.removeItem('vl_prices_v1')}catch(e){}
+    msg('m-prices','Збережено. Ціни на сайті оновлені.','ok');
+  }).catch(function(er){msg('m-prices','Не вдалося зберегти: '+er.message,'err')}).then(function(){b.disabled=false});
+};
+
+
+/* ---------- замовлення (адмін) ---------- */
+var SV={forums:'Крауд на форумах',submits:'Профілі й сабміти',catalogs:'Каталоги й дошки',blogs:'Статті в блогах',outreach:'Аутріч',turnkey:'Лінкбілдинг під ключ',quora:'Quora',ahrefs:'Ahrefs',whitelabel:'White label',other:'Інше'};
+var ST={new:'Нове',in_progress:'У роботі',done:'Виконано',cancelled:'Скасовано'};
+var ords=[],clients=[],plac={},orderNotes={},curO=null,fClient='';
+function fd(d){try{return new Date(d).toLocaleDateString('uk-UA')}catch(e){return d||''}}
+function loadOrdersAdmin(){
+  Promise.all([
+    api('GET','/rest/v1/orders?select=*&order=created_at.desc&limit=1000').then(jsonOrThrow),
+    api('GET','/rest/v1/clients?select=*&order=created_at.desc&limit=1000').then(jsonOrThrow)
+  ]).then(function(a){ords=a[0]||[];clients=a[1]||[];drawOrders();drawClients();
+    var n=ords.filter(function(o){return o.status==='new'}).length,b=$('n-new');b.textContent=n;b.classList.toggle('hide',!n);
+  }).catch(function(er){msg('m-olist','Не вдалося завантажити: '+er.message+'. Якщо ти ще не виконувала оновлений supabase_setup.sql, зроби це.','err')});
+}
+function cl(id){return clients.filter(function(c){return c.id===id})[0]}
+function drawOrders(){
+  var st=$('f-st').value,q=$('f-q').value.trim().toLowerCase(),rows=ords.filter(function(o){
+    if(st&&o.status!==st)return false;if(fClient&&o.client_id!==fClient)return false;
+    if(q&&(o.name+' '+o.contact+' '+o.email+' '+o.site+' '+o.message).toLowerCase().indexOf(q)<0)return false;return true});
+  var sum=0,nw=0,wk=0;ords.forEach(function(o){if(o.status==='new')nw++;if(o.status==='in_progress')wk++;if(o.paid&&o.price)sum+=Number(o.price)});
+  $('ostat').innerHTML='<span>Нових: <b>'+nw+'</b></span><span>У роботі: <b>'+wk+'</b></span><span>Оплачено всього: <b>'+sum+' грн</b></span><span>Усього: <b>'+ords.length+'</b></span>';
+  var f=$('f-cl');if(fClient){var c=cl(fClient);f.textContent='Клієнт: '+((c&&(c.name||c.email))||'')+' ✕';f.style.cursor='pointer';f.classList.remove('hide')}else f.classList.add('hide');
+  $('olist').innerHTML=rows.length?rows.map(function(o){var c=o.client_id&&cl(o.client_id);
+    return '<div class="it" data-id="'+o.id+'"><div style="min-width:0"><span class="badge '+o.status+'">'+ST[o.status]+'</span>'+(o.paid?'<span class="badge paid">Оплачено</span>':'')+'<span class="badge">'+(o.source==='site'?'сайт':o.source==='cabinet'?'кабінет':'вручну')+'</span><span class="t">№'+o.num+' · '+esc(o.name||(c&&c.name)||'без імені')+'</span><div class="cnt">'+esc(fd(o.created_at))+' · '+esc(o.contact||o.email||(c&&c.email)||'')+(o.service?' · '+esc(SV[o.service]||o.service):'')+(o.site?' · '+esc(o.site):'')+'</div></div><div class="row"><button class="btn ghost sm" data-a="open">Відкрити</button></div></div>'}).join(''):'<p class="hint" style="padding:14px 0">Нічого не знайдено.</p>';
+}
+$('f-st').onchange=drawOrders;$('f-q').oninput=drawOrders;$('f-cl').onclick=function(){fClient='';drawOrders()};
+$('olist').addEventListener('click',function(e){var b=e.target.closest('button[data-a=open]');if(b)openOrder(b.closest('.it').dataset.id)});
+$('oe-back').onclick=function(){show('order-edit',false);show('orders-list',true);loadOrdersAdmin()};
+$('oe-nc').addEventListener('input',function(){});
+function clientOptions(sel){return '<option value="">— без кабінету (гість) —</option>'+clients.map(function(c){return '<option value="'+c.id+'"'+(c.id===sel?' selected':'')+'>'+esc((c.name||'без імені')+' · '+c.email)+'</option>'}).join('')}
+$('om-sv').innerHTML=Object.keys(SV).map(function(k){return '<option value="'+k+'">'+esc(SV[k])+'</option>'}).join('');
+function openOrder(id,preClient){
+  show('orders-list',false);show('order-edit',true);msg('m-oe','');msg('m-pl','');
+  var isNew=!id;curO=isNew?null:ords.filter(function(o){return o.id===id})[0];
+  var o=curO||{status:'new',paid:false,price:null,note_for_client:'',client_id:preClient||null};
+  $('oe-h').textContent=isNew?'Нове замовлення':'Замовлення №'+o.num;
+  show('oe-manual',isNew);show('oe-pl',!isNew);show('oe-docs',!isNew);show('d-form',false);
+  var c=o.client_id&&cl(o.client_id);
+  $('oe-info').innerHTML=isNew?'':'<div class="kv"><b>Створено</b><span>'+esc(fd(o.created_at))+' ('+(o.source==='site'?'форма на сайті':o.source==='cabinet'?'кабінет клієнта':'вручну')+', '+esc((o.lang||'').toUpperCase())+')</span><b>Ім’я</b><span>'+esc(o.name||(c&&c.name)||'—')+'</span><b>Контакт</b><span>'+esc(o.contact||(c&&c.contact)||'—')+'</span><b>Пошта</b><span>'+esc(o.email||(c&&c.email)||'—')+'</span><b>Сайт</b><span>'+esc(o.site||'—')+'</span><b>Послуга</b><span>'+esc(SV[o.service]||o.service||'—')+'</span><b>ГЕО / обсяг</b><span>'+esc((o.geo||'—')+' / '+(o.volume||'—'))+'</span><b>Повідомлення</b><span>'+esc(o.message||'—')+'</span>'+(o.page?'<b>Сторінка</b><span>'+esc(o.page)+'</span>':'')+'</div>';
+  ['om-nm','om-ct','om-site','om-msg'].forEach(function(i){$(i).value=''});
+  $('oe-st').value=o.status;$('oe-pr').value=o.price==null?'':o.price;$('oe-paid').checked=!!o.paid;$('oe-nc').value=o.note_for_client||'';$('oe-na').value='';
+  $('oe-cl').innerHTML=clientOptions(o.client_id);
+  if(!isNew){
+    api('GET','/rest/v1/order_admin?select=note&order_id=eq.'+o.id).then(jsonOrThrow).then(function(r){$('oe-na').value=(r&&r[0]&&r[0].note)||''});
+    loadPlac();loadDocs();loadReq();loadBH();$('pl-d').value=new Date().toISOString().slice(0,10);
+  }
+}
+$('b-onew').onclick=function(){openOrder(null)};
+$('oe-save').onclick=function(){
+  var pr=$('oe-pr').value.trim(),row={status:$('oe-st').value,price:pr===''?null:Number(pr),paid:$('oe-paid').checked,note_for_client:$('oe-nc').value.trim(),client_id:$('oe-cl').value||null,updated_at:new Date().toISOString()};
+  if(row.paid&&row.price==null){msg('m-oe','Щоб відмітити оплату, вкажи вартість.','err');return}
+  var b=$('oe-save');b.disabled=true;msg('m-oe','');var req;
+  if(!curO){
+    var c=row.client_id&&cl(row.client_id);
+    row.name=$('om-nm').value.trim()||(c&&c.name)||'';row.contact=$('om-ct').value.trim()||(c&&c.contact)||'';row.email=(c&&c.email)||'';row.site=$('om-site').value.trim();row.service=$('om-sv').value;row.message=$('om-msg').value.trim();row.source='admin';row.lang=(c&&c.lang)||'uk';
+    req=api('POST','/rest/v1/orders',row,{Prefer:'return=representation'});
+  }else req=api('PATCH','/rest/v1/orders?id=eq.'+curO.id,row,{Prefer:'return=representation'});
+  req.then(jsonOrThrow).then(function(r){
+    var o=r&&r[0];if(!o)throw new Error('порожня відповідь');curO=o;
+    return api('POST','/rest/v1/order_admin?on_conflict=order_id',{order_id:o.id,note:$('oe-na').value.trim()},{Prefer:'resolution=merge-duplicates,return=minimal'}).then(jsonOrThrow);
+  }).then(function(){msg('m-oe','Збережено.','ok');$('oe-h').textContent='Замовлення №'+curO.num;show('oe-manual',false);show('oe-pl',true);show('oe-docs',true);loadPlac();loadDocs();
+    var i=ords.findIndex(function(x){return x.id===curO.id});if(i<0)ords.unshift(curO);else ords[i]=curO;
+  }).catch(function(er){msg('m-oe','Не вдалося зберегти: '+er.message,'err')}).then(function(){b.disabled=false});
+};
+function loadPlac(){
+  if(!curO)return;
+  api('GET','/rest/v1/placements?select=*&order_id=eq.'+curO.id+'&order=placed_at.asc,created_at.asc').then(jsonOrThrow).then(function(r){
+    $('pl-body').innerHTML=(r||[]).length?r.map(function(p){return '<tr><td>'+esc(p.url)+'</td><td>'+esc(p.platform)+'</td><td>'+esc(p.anchor)+'</td><td>'+esc(fd(p.placed_at))+'</td><td><button class="btn danger sm" data-id="'+p.id+'">✕</button></td></tr>'}).join(''):'<tr><td colspan="5" class="hint">Розміщень поки немає.</td></tr>';
+  }).catch(function(er){msg('m-pl','Не вдалося завантажити розміщення: '+er.message,'err')});
+}
+$('pl-body').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(!b)return;api('DELETE','/rest/v1/placements?id=eq.'+b.dataset.id).then(jsonOrThrow).then(loadPlac).catch(function(er){msg('m-pl',er.message,'err')})});
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
+function addPlac(rows){
+  if(!rows.length){msg('m-pl','Додай посилання.','err');return}
+  api('POST','/rest/v1/placements',rows,{Prefer:'return=minimal'}).then(jsonOrThrow).then(function(){
+    msg('m-pl','Додано: '+rows.length,'ok');['pl-u','pl-p','pl-a','pl-bulk'].forEach(function(i){$(i).value=''});loadPlac();
+  }).catch(function(er){msg('m-pl','Не вдалося додати: '+er.message,'err')});
+}
+$('pl-add').onclick=function(){var u=$('pl-u').value.trim();if(!u){msg('m-pl','Додай посилання.','err');return}addPlac([{order_id:curO.id,url:u,platform:$('pl-p').value.trim()||host(u),anchor:$('pl-a').value.trim(),placed_at:$('pl-d').value||undefined}])};
+$('pl-bulkb').onclick=function(){var d=$('pl-d').value||undefined;addPlac($('pl-bulk').value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean).map(function(u){return{order_id:curO.id,url:u,platform:host(u),placed_at:d}}))};
+
+
+/* ---------- реквізити, рахунки й акти ---------- */
+var REQ=null,CNT={invoice:90,act:90};
+function loadReq(){
+  return api('GET','/rest/v1/settings?select=key,value').then(jsonOrThrow).then(function(rows){
+    (rows||[]).forEach(function(r){if(r.key==='requisites')REQ=r.value;if(r.key==='counters')CNT=r.value});
+    var q=REQ||{};
+    $('rq-name').value=q.name||'';$('rq-iban').value=q.iban||'';$('rq-tax').value=q.taxid||'';$('rq-bank').value=q.bank||'';$('rq-mfo').value=q.mfo||'';$('rq-bed').value=q.bank_edrpou||'';$('rq-addr').value=q.address||'';$('rq-mail').value=q.email||'';$('rq-ph').value=q.phone||'';$('rq-basis').value=q.basis||'';$('rq-note').value=q.note||'';
+    $('rq-ci').value=CNT.invoice;$('rq-ca').value=CNT.act;
+  }).catch(function(er){msg('m-rq','Не вдалося завантажити: '+er.message+'. Виконай оновлений supabase_setup.sql.','err')});
+}
+$('rq-save').onclick=function(){
+  var q={name:$('rq-name').value.trim(),iban:$('rq-iban').value.trim(),taxid:$('rq-tax').value.trim(),bank:$('rq-bank').value.trim(),mfo:$('rq-mfo').value.trim(),bank_edrpou:$('rq-bed').value.trim(),address:$('rq-addr').value.trim(),email:$('rq-mail').value.trim(),phone:$('rq-ph').value.trim(),basis:$('rq-basis').value.trim(),note:$('rq-note').value.trim()};
+  if(!q.name||!q.iban){msg('m-rq','Вкажи назву й IBAN.','err');return}
+  var cn={invoice:Math.max(0,parseInt($('rq-ci').value,10)||0),act:Math.max(0,parseInt($('rq-ca').value,10)||0)};
+  api('POST','/rest/v1/settings?on_conflict=key',[{key:'requisites',value:q},{key:'counters',value:cn}],{Prefer:'resolution=merge-duplicates,return=minimal'}).then(jsonOrThrow).then(function(){REQ=q;CNT=cn;msg('m-rq','Збережено.','ok')}).catch(function(er){msg('m-rq','Не вдалося зберегти: '+er.message,'err')});
+};
+var dType=null;
+function money(n){return Number(n).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function loadDocs(){
+  if(!curO)return;
+  api('GET','/rest/v1/documents?select=*&order_id=eq.'+curO.id+'&order=created_at.asc').then(jsonOrThrow).then(function(r){
+    $('doc-rows').innerHTML=(r||[]).length?'<table class="pl"><tbody>'+r.map(function(d){return '<tr><td><b>'+(d.type==='invoice'?'Рахунок':'Акт')+' №'+esc(d.num)+'</b><div class="cnt">від '+esc(fd(d.issued_at))+' · '+money(d.total)+' грн</div></td><td style="text-align:right"><a href="/doc/#'+d.id+'" target="_blank" rel="noopener" class="btn ghost sm" style="text-decoration:none">Відкрити / PDF</a> <button class="btn danger sm" data-id="'+d.id+'">✕</button></td></tr>'}).join('')+'</tbody></table>':'<p class="hint">Документів поки немає.</p>';
+  }).catch(function(er){$('doc-rows').innerHTML='<p class="hint">Не вдалося завантажити документи: '+esc(er.message)+'</p>'});
+}
+$('doc-rows').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Видалити?';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='✕'}},4000);return}
+  api('DELETE','/rest/v1/documents?id=eq.'+b.dataset.id).then(jsonOrThrow).then(loadDocs).catch(function(er){msg('m-d',er.message,'err')})});
+function itemRow(it){
+  var d=document.createElement('div');d.className='row';d.style.marginTop='6px';
+  d.innerHTML='<input type="text" class="di-n" placeholder="Назва послуги" style="flex:1;min-width:180px" value="'+esc(it.name||'')+'"><input type="number" class="di-q" min="0" step="1" style="width:80px" value="'+(it.qty||1)+'" aria-label="Кількість"><input type="number" class="di-p" min="0" step="0.01" style="width:120px" value="'+(it.price==null?'':it.price)+'" placeholder="Ціна" aria-label="Ціна"><button type="button" class="btn danger sm">✕</button>';
+  d.querySelector('button').onclick=function(){d.remove();dTot()};d.oninput=dTot;return d;
+}
+function dRows(){return Array.prototype.map.call($('d-items').children,function(r){return{name:r.querySelector('.di-n').value.trim(),qty:Number(r.querySelector('.di-q').value)||0,price:Number(r.querySelector('.di-p').value)||0,unit:'послуга'}}).filter(function(x){return x.name})}
+function dTot(){var t=0;dRows().forEach(function(x){t+=Math.round(x.qty*x.price*100)/100});$('d-tot').textContent='Разом: '+money(t)+' грн'}
+function nextNum(type){
+  return api('GET','/rest/v1/documents?select=num&type=eq.'+type).then(jsonOrThrow).then(function(r){
+    var mx=(CNT&&Number(CNT[type]))||0;(r||[]).forEach(function(x){var n=parseInt(x.num,10);if(n>mx)mx=n});return String(mx+1)});
+}
+function openDocForm(type){
+  dType=type;$('d-h').textContent=type==='invoice'?'Новий рахунок':'Новий акт';msg('m-d','');
+  Promise.all([REQ?Promise.resolve():loadReq(),nextNum(type)]).then(function(a){
+    $('d-num').value=a[1];$('d-date').value=new Date().toISOString().slice(0,10);
+    var c=curO.client_id&&cl(curO.client_id);
+    $('d-bn').value=(c&&c.company)||curO.name||(c&&c.name)||'';$('d-bt').value='';$('d-ba').value='';
+    $('d-items').innerHTML='';$('d-items').appendChild(itemRow({name:SV[curO.service]||curO.service||'Послуги лінкбілдингу',qty:1,price:curO.price}));dTot();show('d-form',true);
+  });
+}
+$('d-inv').onclick=function(){openDocForm('invoice')};$('d-act').onclick=function(){openDocForm('act')};
+$('d-addrow').onclick=function(){$('d-items').appendChild(itemRow({qty:1}))};$('d-cancel').onclick=function(){show('d-form',false)};
+$('d-save').onclick=function(){
+  var items=dRows(),num=$('d-num').value.trim(),bn=$('d-bn').value.trim();
+  if(!bn){msg('m-d','Вкажи платника.','err');return}if(!num){msg('m-d','Вкажи номер.','err');return}if(!items.length||items.some(function(x){return x.qty<=0||x.price<=0})){msg('m-d','Заповни позиції: кількість і ціна мають бути більше нуля.','err');return}
+  var total=0;items.forEach(function(x){total+=Math.round(x.qty*x.price*100)/100});
+  var q=REQ||{};
+  var row={order_id:curO.id,client_id:curO.client_id||null,type:dType,num:num,issued_at:$('d-date').value,buyer:{name:bn,taxid:$('d-bt').value.trim(),address:$('d-ba').value.trim()},seller:q,items:items,total:Math.round(total*100)/100,basis:q.basis||''};
+  var b=$('d-save');b.disabled=true;
+  api('POST','/rest/v1/documents',row,{Prefer:'return=representation'}).then(function(r){if(r.status===409)throw new Error('Документ із таким номером уже є.');return jsonOrThrow(r)}).then(function(r){
+    var n=parseInt(num,10);if(n&&CNT&&n>(Number(CNT[dType])||0)){CNT[dType]=n}
+    show('d-form',false);loadDocs();window.open('/doc/#'+r[0].id,'_blank');
+  }).catch(function(er){msg('m-d','Не вдалося створити: '+er.message,'err')}).then(function(){b.disabled=false});
+};
+
+
+/* ---------- відгуки ---------- */
+var revs=[],revId=null;
+function loadRev(){api('GET','/rest/v1/reviews?select=*&order=sort.asc,created_at.desc').then(jsonOrThrow).then(function(r){revs=r||[];drawRev()}).catch(function(er){msg('m-rv','Не вдалося завантажити: '+er.message+'. Виконай оновлений supabase_setup.sql.','err')})}
+function drawRev(){
+  $('rv-list').innerHTML=revs.length?revs.map(function(r){return '<div class="it" data-id="'+r.id+'"><div style="min-width:0"><span class="badge">'+'★'.repeat(r.rating)+'</span><span class="badge">'+(r.lang==='all'?'усі мови':r.lang.toUpperCase())+'</span><span class="badge '+(r.published?'':'draft')+'">'+(r.published?'Показується':'Приховано')+'</span><span class="t">'+esc(r.author)+'</span><div class="cnt">'+esc((r.text||'').slice(0,140))+'</div></div><div class="row"><button class="btn ghost sm" data-a="edit">Редагувати</button><button class="btn danger sm" data-a="del">Видалити</button></div></div>'}).join(''):'<p class="hint" style="padding:14px 0">Відгуків ще немає.</p>';
+}
+function revForm(r){
+  revId=r&&r.id||null;r=r||{};show('rv-form',true);
+  $('rv-a').value=r.author||'';$('rv-r').value=r.role||'';$('rv-t').value=r.text||'';$('rv-s').value=r.rating||5;$('rv-l').value=r.lang||'all';$('rv-src').value=r.source||'Freelancehunt';$('rv-u').value=r.url||'';$('rv-d').value=r.reviewed_at||'';$('rv-o').value=r.sort||0;$('rv-p').checked=r.published!==false;
+}
+$('rv-new').onclick=function(){revForm(null)};$('rv-cancel').onclick=function(){show('rv-form',false)};
+$('rv-list').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;var id=b.closest('.it').dataset.id;
+  if(b.dataset.a==='edit')revForm(revs.filter(function(r){return r.id===id})[0]);
+  else if(b.dataset.sure){api('DELETE','/rest/v1/reviews?id=eq.'+id).then(jsonOrThrow).then(loadRev).catch(function(er){msg('m-rv',er.message,'err')})}
+  else{b.dataset.sure=1;b.textContent='Точно видалити?';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='Видалити'}},4000)}
+});
+$('rv-save').onclick=function(){
+  var row={author:$('rv-a').value.trim(),role:$('rv-r').value.trim(),text:$('rv-t').value.trim(),rating:Number($('rv-s').value),lang:$('rv-l').value,source:$('rv-src').value.trim()||'Freelancehunt',url:$('rv-u').value.trim(),reviewed_at:$('rv-d').value||null,sort:parseInt($('rv-o').value,10)||0,published:$('rv-p').checked};
+  if(!row.author||!row.text){msg('m-rv','Вкажи ім’я й текст відгуку.','err');return}
+  if(row.url&&!/^https?:\/\//i.test(row.url)){msg('m-rv','Посилання має починатися з https://','err');return}
+  (revId?api('PATCH','/rest/v1/reviews?id=eq.'+revId,row,{Prefer:'return=minimal'}):api('POST','/rest/v1/reviews',row,{Prefer:'return=minimal'})).then(jsonOrThrow).then(function(){show('rv-form',false);msg('m-rv','Збережено.','ok');loadRev()}).catch(function(er){msg('m-rv','Не вдалося зберегти: '+er.message,'err')});
+};
+
+/* ---------- клієнти ---------- */
+function drawClients(){
+  var tb=document.querySelector('#ctbl tbody');
+  tb.innerHTML=clients.length?clients.map(function(c){
+    var os=ords.filter(function(o){return o.client_id===c.id}),paid=0;os.forEach(function(o){if(o.paid&&o.price)paid+=Number(o.price)});
+    return '<tr data-id="'+c.id+'"><td><b>'+esc(c.name||'без імені')+'</b><div class="cnt">'+esc(c.company||'')+' · '+esc((c.lang||'').toUpperCase())+' · з '+esc(fd(c.created_at))+'</div></td><td>'+esc(c.email)+'<div class="cnt">'+esc(c.contact||'')+'</div></td><td>'+os.length+'</td><td>'+paid+'</td><td><div class="row"><button class="btn ghost sm" data-a="orders">Замовлення</button><button class="btn ghost sm" data-a="add">+ Замовлення</button></div></td></tr>';
+  }).join(''):'<tr><td colspan="5" class="hint">Клієнтів ще немає.</td></tr>';
+}
+document.querySelector('#ctbl tbody').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;var id=b.closest('tr').dataset.id;
+  if(b.dataset.a==='orders'){fClient=id;tab('orders');show('order-edit',false);show('orders-list',true);drawOrders()}
+  else{tab('orders');openOrder(null,id)}
+});
+
+/* ---------- статті: список ---------- */
+var postsLoaded=false,posts=[],editing=null;
+var LN={uk:'UA',ru:'RU',en:'EN'};
+function loadPosts(){
+  api('GET','/rest/v1/posts?select=id,kind,lang,slug,title,published,published_at,updated_at&order=updated_at.desc').then(jsonOrThrow).then(function(rows){
+    posts=rows;postsLoaded=true;drawList();
+  }).catch(function(er){msg('m-list','Не вдалося завантажити статті: '+er.message+'. Якщо ти ще не створювала таблиці, виконай SQL з інструкції.','err')});
+}
+var BP={post:{uk:'/blog/',ru:'/ru/blog/',en:'/en/blog/'},'case':{uk:'/keisy/',ru:'/ru/keisy/',en:'/en/case-studies/'}};
+function pathFor(p){return BP[p.kind||'post'][p.lang]+encodeURIComponent(p.slug)+'/'}
+function drawList(){
+  var el=$('plist');
+  if(!posts.length){el.innerHTML='<p class="hint" style="padding:14px 0">Статей ще немає. Натисни «Нова стаття».</p>';return}
+  el.innerHTML=posts.map(function(p){
+    return '<div class="it" data-id="'+p.id+'"><div style="min-width:0"><span class="badge">'+LN[p.lang]+'</span><span class="badge '+(p.published?'':'draft')+'">'+(p.published?'Опубліковано':'Чернетка')+'</span><span class="t">'+esc(p.title)+'</span><div class="cnt mono">'+esc(pathFor(p))+'</div></div><div class="row"><button class="btn ghost sm" data-a="edit">Редагувати</button><button class="btn danger sm" data-a="del">Видалити</button></div></div>';
+  }).join('');
+}
+$('plist').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;
+  var id=b.closest('.it').dataset.id;
+  if(b.dataset.a==='edit')openEditor(id);
+  else if(b.dataset.a==='del'){
+    if(b.dataset.sure){
+      b.disabled=true;
+      api('DELETE','/rest/v1/posts?id=eq.'+id).then(jsonOrThrow).then(function(){posts=posts.filter(function(p){return p.id!==id});drawList();var tb=trigBuild();msg('m-list','Статтю видалено.'+(tb?' Сайт оновиться за 1–2 хвилини.':''),'ok')}).catch(function(er){b.disabled=false;msg('m-list','Не вдалося видалити: '+er.message,'err')});
+    }else{b.dataset.sure='1';b.textContent='Точно видалити?';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='Видалити'}},4000)}
+  }
+});
+$('b-new').onclick=function(){openEditor(null)};
+$('b-back').onclick=function(){show('post-edit',false);show('posts-list',true);msg('m-edit','')};
+
+/* ---------- sitemap ---------- */
+$('b-sm').onclick=function(){
+  msg('m-list','Готую sitemap…','ok');
+  var ORIGIN='https://vladislinks.com';
+  Promise.all([
+    fetch('/sitemap.xml',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('не знайдено /sitemap.xml на сайті');return r.text()}),
+    api('GET','/rest/v1/posts?select=kind,lang,slug,published_at,updated_at,noindex&published=eq.true&noindex=eq.false').then(jsonOrThrow)
+  ]).then(function(a){
+    var xml=a[0],rows=a[1];
+    xml=xml.replace(/\s*<url>(?:(?!<\/url>)[\s\S])*?<loc>[^<]*\/(?:blog|keisy|case-studies)\/(?!<)[^<\/]+\/<\/loc>[\s\S]*?<\/url>/g,'');
+    var add=rows.map(function(p){
+      var loc=ORIGIN+pathFor(p);
+      var d=(p.updated_at||p.published_at||'').slice(0,10);
+      return '  <url><loc>'+loc+'</loc>'+(d?'<lastmod>'+d+'</lastmod>':'')+'</url>';
+    }).join('\n');
+    if(!/<\/urlset>/.test(xml))throw new Error('sitemap.xml має незвичний вигляд');
+    xml=xml.replace('</urlset>',(add?add+'\n':'')+'</urlset>');
+    var a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([xml],{type:'application/xml'}));a2.download='sitemap.xml';document.body.appendChild(a2);a2.click();a2.remove();
+    msg('m-list','Готово: у файлі '+rows.length+' статей. Заміни ним sitemap.xml у папці сайту й зроби деплой.','ok');
+  }).catch(function(er){msg('m-list','Не вдалося: '+er.message,'err')});
+};
+
+/* ---------- редактор ---------- */
+var TR={а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ie',ж:'zh',з:'z',и:'y',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ь:'',ю:'iu',я:'ia',ы:'y',э:'e',ё:'e',ъ:''};
+function slugify(s){
+  return s.toLowerCase().split('').map(function(c){return TR[c]!==undefined?TR[c]:c}).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+}
+var slugTouched=false;
+function updUrl(){var l=$('e-lang').value,s=$('e-slug').value,k=$('e-kind').value;$('e-url').textContent='vladislinks.com'+BP[k][l]+(s||'…')+'/';show('e-mwrap',k==='case')}
+$('e-kind').addEventListener('change',function(){updUrl();updSnip()});
+function updDesc(){var n=$('e-desc').value.length;var c=$('e-dcnt');c.textContent=n+' символів (для Google найкраще до 160)';c.className='cnt'+(n>160?' bad':'')}
+var SUF={uk:' | VladisLinks',ru:' | VladisLinks',en:' | VladisLinks'};
+function updSnip(){
+  var st=$('e-st').value.trim(),sd=$('e-sd').value.trim();
+  var t=st||($('e-title').value.trim()+SUF[$('e-lang').value]),d=sd||$('e-desc').value.trim();
+  $('sn-u').textContent=$('e-url').textContent;$('sn-t').textContent=t;$('sn-d').textContent=d;
+  var a=$('e-stc');a.textContent=t.length+' символів (найкраще до 60)';a.className='cnt'+(t.length>60?' bad':'');
+  var b=$('e-sdc');b.textContent=d.length+' символів (найкраще до 160)';b.className='cnt'+(d.length>160?' bad':'');
+}
+['e-st','e-sd','e-title','e-desc','e-slug','e-lang'].forEach(function(i){$(i).addEventListener('input',updSnip);$(i).addEventListener('change',updSnip)});
+function updCover(){var v=$('e-cover').value.trim(),im=$('cover-prev');if(v){im.src=v;im.classList.remove('hide')}else{im.classList.add('hide')}}
+$('e-title').addEventListener('input',function(){if(!slugTouched&&!editing){$('e-slug').value=slugify($('e-title').value);updUrl()}});
+$('e-slug').addEventListener('input',function(){slugTouched=true;updUrl()});
+$('e-lang').addEventListener('change',updUrl);$('e-desc').addEventListener('input',updDesc);$('e-cover').addEventListener('change',updCover);
+var srcMode=false;
+function getBody(){if(srcMode)$('ed').innerHTML=VLB.sanitize($('src').value).innerHTML;return VLB.sanitize($('ed').innerHTML).innerHTML}
+function openEditor(id){
+  msg('m-edit','');editing=id;slugTouched=!!id;srcMode=false;show('src',false);show('ed',true);
+  show('posts-list',false);show('post-edit',true);$('ed-h').textContent=id?'Редагування статті':'Нова стаття';
+  var fill=function(p){
+    $('e-kind').value=p.kind||'post';$('e-metric').value=p.metric||'';$('e-lang').value=p.lang||'uk';$('e-slug').value=p.slug||'';$('e-title').value=p.title||'';$('e-desc').value=p.description||'';
+    $('e-cover').value=p.cover||'';$('ed').innerHTML=VLB.sanitize(p.body||'').innerHTML;$('e-pub').checked=!!p.published;
+    $('e-st').value=p.seo_title||'';$('e-sd').value=p.seo_description||'';$('e-ni').checked=!!p.noindex;editing=p.id||null;updUrl();updDesc();updCover();updSnip();
+    var v=$('a-view');if(p.id&&p.published){v.href=pathFor(p);v.classList.remove('hide')}else v.classList.add('hide');
+  };
+  if(!id){fill({lang:'uk'});return}
+  api('GET','/rest/v1/posts?select=*&id=eq.'+id).then(jsonOrThrow).then(function(r){if(r&&r[0])fill(r[0])}).catch(function(er){msg('m-edit','Не вдалося відкрити: '+er.message,'err')});
+}
+$('tb').addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault()});
+$('tb').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var c=b.dataset.c,ed=$('ed');
+  if(c==='src'){
+    if(!srcMode){$('src').value=VLB.sanitize(ed.innerHTML).innerHTML;show('ed',false);show('src',true)}
+    else{ed.innerHTML=VLB.sanitize($('src').value).innerHTML;show('src',false);show('ed',true)}
+    srcMode=!srcMode;return;
+  }
+  if(srcMode)return;
+  ed.focus();
+  if(c==='h2'||c==='h3'||c==='p')document.execCommand('formatBlock',false,c);
+  else if(c==='bold')document.execCommand('bold');
+  else if(c==='italic')document.execCommand('italic');
+  else if(c==='ul')document.execCommand('insertUnorderedList');
+  else if(c==='ol')document.execCommand('insertOrderedList');
+  else if(c==='quote')document.execCommand('formatBlock',false,'blockquote');
+  else if(c==='unlink')document.execCommand('unlink');
+  else if(c==='clear'){document.execCommand('removeFormat');document.execCommand('formatBlock',false,'p')}
+  else if(c==='link'){var u=prompt('Адреса посилання (https://…):','https://');if(u&&/^(https?:\/\/|\/|mailto:|tel:)/i.test(u.trim()))document.execCommand('createLink',false,u.trim())}
+  else if(c==='img'){pickFile(function(url){var a=prompt('Короткий опис картинки (для доступності та Google):','')||'';ed.focus();document.execCommand('insertHTML',false,'<img src="'+esc(url)+'" alt="'+esc(a)+'">')})}
+});
+$('ed').addEventListener('paste',function(e){ // вставляємо лише текст без чужого форматування
+  var t=(e.clipboardData||window.clipboardData).getData('text/html');
+  if(t){e.preventDefault();document.execCommand('insertHTML',false,VLB.sanitize(t).innerHTML)}
+});
+
+/* ---------- автозбірка сайту (Netlify Build Hook) ---------- */
+var BH='';
+function loadBH(){api('GET','/rest/v1/settings?select=key,value&key=eq.build_hook').then(jsonOrThrow).then(function(rows){var r=(rows||[])[0];BH=(r&&r.value&&r.value.url)||'';$('bh-url').value=BH}).catch(function(){})}
+$('bh-save').onclick=function(){var u=$('bh-url').value.trim();if(u&&!/^https:\/\/api\.netlify\.com\/build_hooks\/[A-Za-z0-9]+$/.test(u)){msg('m-bh','Це не схоже на Build Hook. Адреса має починатися з https://api.netlify.com/build_hooks/','err');return}
+  api('POST','/rest/v1/settings?on_conflict=key',[{key:'build_hook',value:{url:u}}],{Prefer:'resolution=merge-duplicates,return=minimal'}).then(jsonOrThrow).then(function(){BH=u;msg('m-bh',u?'Збережено. Сайт оновлюватиметься сам.':'Автооновлення вимкнено.','ok')}).catch(function(er){msg('m-bh','Не вдалося зберегти: '+er.message,'err')})};
+function trigBuild(){if(!BH)return false;try{fetch(BH,{method:'POST',mode:'no-cors'})}catch(e){return false}return true}
+/* ---------- завантаження картинок ---------- */
+var pickCb=null;
+function pickFile(cb){pickCb=cb;$('file').value='';$('file').click()}
+$('b-cover').onclick=function(){pickFile(function(url){$('e-cover').value=url;updCover()})};
+$('file').addEventListener('change',function(){
+  var f=this.files[0];if(!f||!pickCb)return;
+  if(f.size>5*1024*1024){msg('m-edit','Картинка більша за 5 МБ. Стисни її й спробуй ще раз.','err');return}
+  var ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+  var name=Date.now().toString(36)+'-'+(slugify(f.name.replace(/\.[^.]+$/,''))||'img')+'.'+ext;
+  msg('m-edit','Завантажую картинку…','ok');var cb=pickCb;
+  api('POST','/storage/v1/object/blog/'+name,f,{'Content-Type':f.type||'application/octet-stream','x-upsert':'false'}).then(jsonOrThrow).then(function(){
+    msg('m-edit','Картинку завантажено.','ok');cb(BASE+'/storage/v1/object/public/blog/'+name);
+  }).catch(function(er){msg('m-edit','Не вдалося завантажити: '+er.message,'err')});
+});
+
+/* ---------- збереження ---------- */
+$('b-save').onclick=function(){
+  var title=$('e-title').value.trim(),slug=$('e-slug').value.trim().toLowerCase();
+  if(!title){msg('m-edit','Додай заголовок.','err');return}
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||slug==='post'){msg('m-edit','Адреса має бути латиницею, цифри й дефіси, без пробілів (і не «post»).','err');return}
+  var pub=$('e-pub').checked,body=getBody();
+  if(pub&&!body.replace(/<[^>]*>/g,'').trim()){msg('m-edit','Не можна опублікувати порожній матеріал.','err');return}
+  var row={kind:$('e-kind').value,metric:$('e-metric').value.trim(),lang:$('e-lang').value,slug:slug,title:title,description:$('e-desc').value.trim(),cover:$('e-cover').value.trim(),body:body,published:pub,seo_title:$('e-st').value.trim(),seo_description:$('e-sd').value.trim(),noindex:$('e-ni').checked,updated_at:new Date().toISOString()};
+  var prev=editing&&posts.filter(function(p){return p.id===editing})[0];
+  if(row.kind!=='case')row.metric=row.metric;
+  if(pub&&!(prev&&prev.published_at))row.published_at=new Date().toISOString();
+  var b=$('b-save');b.disabled=true;msg('m-edit','');
+  var req=editing?api('PATCH','/rest/v1/posts?id=eq.'+editing,row,{Prefer:'return=representation'}):api('POST','/rest/v1/posts',row,{Prefer:'return=representation'});
+  req.then(function(r){
+    if(r.status===409)throw new Error('Стаття з такою адресою вже є для цієї мови. Зміни адресу.');
+    return jsonOrThrow(r)
+  }).then(function(r){
+    var p=r&&r[0];if(p){editing=p.id;var v=$('a-view');if(p.published){v.href=pathFor(p);v.classList.remove('hide')}else v.classList.add('hide')}
+    postsLoaded=false;var tb=trigBuild();msg('m-edit',(pub?'Збережено й опубліковано.':'Збережено як чернетку.')+(tb?' Сайт оновиться за 1–2 хвилини.':''),'ok');
+  }).catch(function(er){msg('m-edit','Не вдалося зберегти: '+er.message,'err')}).then(function(){b.disabled=false});
+};
+$('b-save').addEventListener('click',function(){});
+$('b-back').addEventListener('click',function(){if(!postsLoaded)loadPosts()});
+})();
+</script>
+</body>
+</html>
