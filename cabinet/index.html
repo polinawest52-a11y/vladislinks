@@ -190,7 +190,7 @@ table.pl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}tabl
       <div class="row" style="justify-content:space-between"><div><h1>Статті й кейси</h1><p class="hint">Статті йдуть у «Блог», кейси на сторінку «Кейси». У кожної мови свій список.</p></div><div class="row"><button class="btn ghost sm" id="b-sm" type="button">Скачати sitemap.xml</button><button class="btn" id="b-new" type="button">+ Нова стаття / кейс</button></div></div>
       <div class="list" id="plist" style="margin-top:12px"></div>
       <div id="m-list" class="msg hide" role="status"></div>
-      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><label for="bh-url">Автооновлення сайту (посилання Netlify Build Hook)</label><div class="row"><input id="bh-url" type="text" style="flex:1;min-width:200px" placeholder="https://api.netlify.com/build_hooks/…" autocapitalize="off" spellcheck="false"><button class="btn ghost sm" type="button" id="bh-save">Зберегти</button></div><p class="hint">Після збереження чи видалення статті кабінет сам запускає збірку сайту на Netlify (займає 1–2 хвилини), і сторінки статей стають готовими для Google.</p><div id="m-bh" class="msg hide" role="status"></div></div>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><label for="bh-repo">Автооновлення сайту: репозиторій GitHub</label><input id="bh-repo" type="text" placeholder="логін/vladislinks" autocapitalize="off" spellcheck="false"><label for="bh-token">Ключ доступу GitHub (токен лише з правом Actions)</label><div class="row"><input id="bh-token" type="password" autocomplete="off" style="flex:1;min-width:200px" placeholder="github_pat_…"><button class="btn ghost sm" type="button" id="bh-save">Зберегти</button></div><p class="hint">Коли ти публікуєш, змінюєш опубліковану статтю або видаляєш її, кабінет сам запускає збірку сайту на GitHub (1–2 хвилини). Збереження чернетки збірку не запускає.</p><div id="m-bh" class="msg hide" role="status"></div></div>
       <p class="hint">Щоб нові статті потрапили в Google: натисни «Скачати sitemap.xml», заміни цим файлом sitemap.xml у папці сайту й зроби деплой.</p>
     </div>
 
@@ -561,7 +561,7 @@ $('plist').addEventListener('click',function(e){
   else if(b.dataset.a==='del'){
     if(b.dataset.sure){
       b.disabled=true;
-      api('DELETE','/rest/v1/posts?id=eq.'+id).then(jsonOrThrow).then(function(){posts=posts.filter(function(p){return p.id!==id});drawList();var tb=trigBuild();msg('m-list','Статтю видалено.'+(tb?' Сайт оновиться за 1–2 хвилини.':''),'ok')}).catch(function(er){b.disabled=false;msg('m-list','Не вдалося видалити: '+er.message,'err')});
+      var wasPub=posts.some(function(p){return p.id===id&&p.published});api('DELETE','/rest/v1/posts?id=eq.'+id).then(jsonOrThrow).then(function(){posts=posts.filter(function(p){return p.id!==id});drawList();var tb=wasPub?trigBuild():false;msg('m-list','Статтю видалено.'+(tb?' Сайт оновиться за 1–2 хвилини.':''),'ok')}).catch(function(er){b.disabled=false;msg('m-list','Не вдалося видалити: '+er.message,'err')});
     }else{b.dataset.sure='1';b.textContent='Точно видалити?';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='Видалити'}},4000)}
   }
 });
@@ -652,12 +652,14 @@ $('ed').addEventListener('paste',function(e){ // вставляємо лише �
   if(t){e.preventDefault();document.execCommand('insertHTML',false,VLB.sanitize(t).innerHTML)}
 });
 
-/* ---------- автозбірка сайту (Netlify Build Hook) ---------- */
-var BH='';
-function loadBH(){api('GET','/rest/v1/settings?select=key,value&key=eq.build_hook').then(jsonOrThrow).then(function(rows){var r=(rows||[])[0];BH=(r&&r.value&&r.value.url)||'';$('bh-url').value=BH}).catch(function(){})}
-$('bh-save').onclick=function(){var u=$('bh-url').value.trim();if(u&&!/^https:\/\/api\.netlify\.com\/build_hooks\/[A-Za-z0-9]+$/.test(u)){msg('m-bh','Це не схоже на Build Hook. Адреса має починатися з https://api.netlify.com/build_hooks/','err');return}
-  api('POST','/rest/v1/settings?on_conflict=key',[{key:'build_hook',value:{url:u}}],{Prefer:'resolution=merge-duplicates,return=minimal'}).then(jsonOrThrow).then(function(){BH=u;msg('m-bh',u?'Збережено. Сайт оновлюватиметься сам.':'Автооновлення вимкнено.','ok')}).catch(function(er){msg('m-bh','Не вдалося зберегти: '+er.message,'err')})};
-function trigBuild(){if(!BH)return false;try{fetch(BH,{method:'POST',mode:'no-cors'})}catch(e){return false}return true}
+/* ---------- автозбірка сайту (GitHub Actions) ---------- */
+var BH={repo:'',token:''};
+function loadBH(){api('GET','/rest/v1/settings?select=key,value&key=eq.build_hook').then(jsonOrThrow).then(function(rows){var r=(rows||[])[0];BH=(r&&r.value&&r.value.token)?{repo:r.value.repo||'',token:r.value.token}:{repo:'',token:''};$('bh-repo').value=BH.repo;$('bh-token').value=BH.token?'••••••••':''}).catch(function(){})}
+$('bh-save').onclick=function(){var rp=$('bh-repo').value.trim(),tk=$('bh-token').value.trim();if(tk==='••••••••')tk=BH.token;
+  if(rp&&!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(rp)){msg('m-bh','Репозиторій має виглядати так: логін/назва','err');return}
+  if(tk&&!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(tk)){msg('m-bh','Це не схоже на токен GitHub. Він починається з github_pat_','err');return}
+  api('POST','/rest/v1/settings?on_conflict=key',[{key:'build_hook',value:{repo:rp,token:tk}}],{Prefer:'resolution=merge-duplicates,return=minimal'}).then(jsonOrThrow).then(function(){BH={repo:rp,token:tk};$('bh-token').value=tk?'••••••••':'';msg('m-bh',tk&&rp?'Збережено. Сайт оновлюватиметься сам.':'Автооновлення вимкнено.','ok')}).catch(function(er){msg('m-bh','Не вдалося зберегти: '+er.message,'err')})};
+function trigBuild(){if(!BH.token||!BH.repo)return false;try{fetch('https://api.github.com/repos/'+BH.repo+'/actions/workflows/pages.yml/dispatches',{method:'POST',headers:{'Authorization':'Bearer '+BH.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify({ref:'main'})}).then(function(r){if(!r.ok)msg('m-edit','Збережено, але збірку сайту запустити не вдалося (GitHub: '+r.status+'). Перевір токен у розділі «Автооновлення сайту».','err')}).catch(function(){})}catch(e){return false}return true}
 /* ---------- завантаження картинок ---------- */
 var pickCb=null;
 function pickFile(cb){pickCb=cb;$('file').value='';$('file').click()}
@@ -691,7 +693,7 @@ $('b-save').onclick=function(){
     return jsonOrThrow(r)
   }).then(function(r){
     var p=r&&r[0];if(p){editing=p.id;var v=$('a-view');if(p.published){v.href=pathFor(p);v.classList.remove('hide')}else v.classList.add('hide')}
-    postsLoaded=false;var tb=trigBuild();msg('m-edit',(pub?'Збережено й опубліковано.':'Збережено як чернетку.')+(tb?' Сайт оновиться за 1–2 хвилини.':''),'ok');
+    postsLoaded=false;var tb=(pub||(prev&&prev.published))?trigBuild():false;msg('m-edit',(pub?'Збережено й опубліковано.':'Збережено як чернетку.')+(tb?' Сайт оновиться за 1–2 хвилини.':''),'ok');
   }).catch(function(er){msg('m-edit','Не вдалося зберегти: '+er.message,'err')}).then(function(){b.disabled=false});
 };
 $('b-save').addEventListener('click',function(){});
