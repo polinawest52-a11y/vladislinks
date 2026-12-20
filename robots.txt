@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /cabinet/
+Disallow: /en/case-studies/post/
+Disallow: /ru/keisy/post/
+Disallow: /keisy/post/
+Disallow: /doc/
+Disallow: /en/account/
+Disallow: /ru/account/
+Disallow: /account/
+Disallow: /blog/post/
+Disallow: /ru/blog/post/
+Disallow: /en/blog/post/
+
+Sitemap: https://vladislinks.com/sitemap.xml

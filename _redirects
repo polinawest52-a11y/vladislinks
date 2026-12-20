@@ -1,0 +1,28 @@
+/index.html  /en/  301
+/forums.html  /en/forum-backlinks/  301
+/outreach.html  /en/turnkey-link-building/  301
+/blogs.html  /en/blog-post-links/  301
+/catalogs.html  /en/directory-links/  301
+/submits.html  /en/profile-submission-links/  301
+/quora.html  /en/quora-answers/  301
+/ahrefs.html  /en/ahrefs-export/  301
+/whitelabel.html  /en/white-label/  301
+/case-carrier.html  /en/case-bus-carrier/  301
+/case-clinic.html  /en/case-medical-center/  301
+/privacy.html  /en/privacy-policy/  301
+/terms.html  /en/public-offer/  301
+/index.html  /  301
+/ahrefs-analitika/*  /ahrefs-vyvantazhennya/  301
+/ahrefs-analitika  /ahrefs-vyvantazhennya/  301
+/blog/*  /blog/post/index.html  200
+/ru/blog/*  /ru/blog/post/index.html  200
+/en/blog/*  /en/blog/post/index.html  200
+/keisy/*  /keisy/post/index.html  200
+/ru/keisy/*  /ru/keisy/post/index.html  200
+/en/case-studies/*  /en/case-studies/post/index.html  200
+/ru/*  /ru/404.html  404
+/en/*  /en/404.html  404
+
+# АВТОМАТИЧНИЙ SITEMAP: розкоментуй рядок нижче після того, як створиш функцію sitemap у Supabase,
+# і заміни ВАШ-ПРОЄКТ на свій (частина адреси проєкту перед .supabase.co).
+/sitemap.xml  https://cwhpnrjovrokfxerkfqu.supabase.co/functions/v1/sitemap  200!
