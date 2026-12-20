@@ -122,6 +122,50 @@ function render(shell, p, group) {
   return h;
 }
 
+
+/* ---------- sitemap.xml (статичний: сторінки сайту + опубліковані статті/кейси) ---------- */
+function writeSitemap(posts) {
+  let base = '';
+  try { base = fs.readFileSync(path.join(OUT, 'sitemap-pages.xml'), 'utf8'); } catch (e) { return; }
+  const entries = (base.match(/<url>[\s\S]*?<\/url>/g) || []);
+  const live = posts.filter(p => p && p.slug && LOC[p.lang] && !p.noindex);
+  const add = live.map(p => {
+    const kind = p.kind === 'case' ? 'case' : 'post', slug = encodeURIComponent(p.slug);
+    const u = l => SITE + BASEP[kind][l] + slug + '/';
+    const langs = ['uk', 'ru', 'en'].filter(l => live.some(x => (x.kind === 'case' ? 'case' : 'post') === kind && x.slug === p.slug && x.lang === l));
+    let alt = '';
+    if (langs.length > 1) {
+      langs.forEach(l => { alt += '<xhtml:link rel="alternate" hreflang="' + l + '" href="' + u(l) + '"/>'; });
+      alt += '<xhtml:link rel="alternate" hreflang="x-default" href="' + u(langs.includes('uk') ? 'uk' : langs[0]) + '"/>';
+    }
+    const lm = (p.updated_at || p.published_at || '').slice(0, 10);
+    return '  <url><loc>' + u(p.lang) + '</loc>' + (lm ? '<lastmod>' + lm + '</lastmod>' : '') + alt + '</url>';
+  });
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + entries.join('\n') + '\n' + add.join('\n') + '\n</urlset>\n';
+  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), xml);
+  console.log('[build] sitemap.xml: сторінок', entries.length, '+ статей/кейсів', add.length);
+}
+
+/* ---------- старі адреси: GitHub Pages не вміє 301, тому ставимо сторінки-перенаправлення ---------- */
+function writeRedirectStubs() {
+  let txt = '';
+  try { txt = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8'); } catch (e) { return; }
+  let n = 0;
+  txt.split('\n').forEach(line => {
+    const m = line.trim().match(/^(\/\S+)\s+(\/\S*)\s+301!?$/);
+    if (!m) return;
+    const from = m[1], to = m[2];
+    if (from === '/index.html' || from.indexOf('*') >= 0 || from === to) return;
+    const target = SITE + to;
+    const file = /\.[a-z0-9]+$/i.test(from) ? path.join(OUT, from) : path.join(OUT, from, 'index.html');
+    if (fs.existsSync(file)) return;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, '<!doctype html><html><head><meta charset="utf-8"><title>Перенаправлення</title><meta name="robots" content="noindex"><link rel="canonical" href="' + target + '"><meta http-equiv="refresh" content="0; url=' + to + '"></head><body><p><a href="' + to + '">Перейти на нову сторінку</a></p></body></html>');
+    n++;
+  });
+  console.log('[build] сторінок-перенаправлень:', n);
+}
+
 (async () => {
   copyAll();
   let posts = [];
@@ -138,5 +182,9 @@ function render(shell, p, group) {
     fs.writeFileSync(path.join(dir, 'index.html'), out);
     n++;
   }
+  writeSitemap(posts);
+  writeRedirectStubs();
+  fs.writeFileSync(path.join(OUT, 'CNAME'), 'vladislinks.com\n');
+  fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   console.log('[build] готово: сторінок статей/кейсів створено', n);
 })();
