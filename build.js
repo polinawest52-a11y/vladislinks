@@ -166,6 +166,19 @@ function writeRedirectStubs() {
   console.log('[build] сторінок-перенаправлень:', n);
 }
 
+/* ---------- спокійні оранжеві кнопки: без блиску та пульсації ---------- */
+const CALM = '<style id="vl-calm">html .btn-o::after{content:none!important;animation:none!important}html .cta-nav{animation:none!important;box-shadow:0 6px 16px -10px rgba(255,90,20,.55)!important}html .cta-nav:hover{transform:translateY(-1px)!important}</style>';
+function calmButtons(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) calmButtons(f);
+    else if (f.endsWith('.html')) {
+      const h = fs.readFileSync(f, 'utf8');
+      if (h.includes('</head>')) fs.writeFileSync(f, h.replace('</head>', () => CALM + '</head>'));
+    }
+  }
+}
+
 (async () => {
   copyAll();
   let posts = [];
@@ -184,6 +197,7 @@ function writeRedirectStubs() {
   }
   writeSitemap(posts);
   writeRedirectStubs();
+  calmButtons(OUT);
   fs.writeFileSync(path.join(OUT, 'CNAME'), 'vladislinks.com\n');
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   console.log('[build] готово: сторінок статей/кейсів створено', n);
