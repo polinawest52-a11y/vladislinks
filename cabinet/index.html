@@ -190,8 +190,8 @@ table.pl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}tabl
       <div class="row" style="justify-content:space-between"><div><h1>Статті й кейси</h1><p class="hint">Статті йдуть у «Блог», кейси на сторінку «Кейси». У кожної мови свій список.</p></div><div class="row"><button class="btn ghost sm" id="b-sm" type="button">Скачати sitemap.xml</button><button class="btn" id="b-new" type="button">+ Нова стаття / кейс</button></div></div>
       <div class="list" id="plist" style="margin-top:12px"></div>
       <div id="m-list" class="msg hide" role="status"></div>
-      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><label for="bh-repo">Автооновлення сайту: репозиторій GitHub</label><input id="bh-repo" type="text" placeholder="логін/vladislinks" autocapitalize="off" spellcheck="false"><label for="bh-token">Ключ доступу GitHub (токен лише з правом Actions)</label><div class="row"><input id="bh-token" type="password" autocomplete="off" style="flex:1;min-width:200px" placeholder="github_pat_…"><button class="btn ghost sm" type="button" id="bh-save">Зберегти</button></div><p class="hint">Коли ти публікуєш, змінюєш опубліковану статтю або видаляєш її, кабінет сам запускає збірку сайту на GitHub (1–2 хвилини). Збереження чернетки збірку не запускає.</p><div id="m-bh" class="msg hide" role="status"></div></div>
-      <p class="hint">Щоб нові статті потрапили в Google: натисни «Скачати sitemap.xml», заміни цим файлом sitemap.xml у папці сайту й зроби деплой.</p>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><label for="bh-repo">Автооновлення сайту: репозиторій GitHub</label><input id="bh-repo" type="text" placeholder="логін/vladislinks" autocapitalize="off" spellcheck="false"><label for="bh-token">Ключ доступу GitHub (токен лише з правом Actions)</label><div class="row"><input id="bh-token" type="password" autocomplete="new-password" style="flex:1;min-width:200px" placeholder="github_pat_…"><button class="btn ghost sm" type="button" id="bh-save">Зберегти</button></div><p class="hint">Коли ти публікуєш, змінюєш опубліковану статтю або видаляєш її, кабінет сам запускає збірку сайту на GitHub (1–2 хвилини). Збереження чернетки збірку не запускає.</p><div id="m-bh" class="msg hide" role="status"></div></div>
+      <p class="hint">Sitemap оновлюється сам під час кожної збірки сайту.</p>
     </div>
 
     <div id="post-edit" class="card hide">
@@ -280,7 +280,7 @@ function enter(){
   api('POST','/rest/v1/rpc/is_admin',{}).then(jsonOrThrow).then(function(ok){
     if(ok!==true){clearSess();show('v-app',false);show('out',false);show('v-login',true);msg('m-login','Ця пошта не має доступу до кабінету власниці. Клієнти входять тут: /account/','err');return}
     show('v-login',false);show('v-app',true);show('out',true);$('who').textContent=sess.email||'';
-    loadPrices();loadOrdersAdmin();
+    loadPrices();loadOrdersAdmin();loadBH();
   }).catch(function(er){clearSess();show('v-login',true);msg('m-login','Не вдалося перевірити доступ: '+er.message,'err')});
 }
 $('f-login').addEventListener('submit',function(e){
