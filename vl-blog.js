@@ -183,7 +183,11 @@
     if (list) { renderList(list); }
     if (cases) renderCases(cases);
     if (rev) renderReviews(rev);
-    if (post) { renderPost(post); }
+    if (post) {
+      renderPost(post);
+      // калькулятор, чек-лист і кнопки «Скопіювати» у статтях
+      var cs = document.createElement('script'); cs.src = '/vl-calc.js'; cs.defer = true; document.head.appendChild(cs);
+    }
     // сторінки перебудовують DOM із шаблонів: якщо контейнер замінили, малюємо знову
     if (list || post || cases || rev) {
       var tries = 0, iv = setInterval(function () {
