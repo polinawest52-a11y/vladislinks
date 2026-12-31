@@ -179,6 +179,21 @@ function calmButtons(dir) {
   }
 }
 
+/* ---------- без «Кабінету» у верхньому меню та без фрази про ФОП у підвалі ---------- */
+function tidyPages(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) tidyPages(f);
+    else if (f.endsWith('.html')) {
+      const h = fs.readFileSync(f, 'utf8');
+      const out = h
+        .replace(/<a (?:class="navlink" )?href="[^"]*account\/" data-acc-link>[^<]*<\/a>/g, '')
+        .replace(/(© \d{4} VladisLinks\.[^<]*?) (?:Оплата на рахунок ФОП|Оплата на счёт ФОП|Payments go to a Ukrainian sole proprietor \(FOP\) account)\./g, '$1');
+      if (out !== h) fs.writeFileSync(f, out);
+    }
+  }
+}
+
 (async () => {
   copyAll();
   let posts = [];
@@ -198,6 +213,7 @@ function calmButtons(dir) {
   writeSitemap(posts);
   writeRedirectStubs();
   calmButtons(OUT);
+  tidyPages(OUT);
   fs.writeFileSync(path.join(OUT, 'CNAME'), 'vladislinks.com\n');
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   console.log('[build] готово: сторінок статей/кейсів створено', n);
